@@ -2,7 +2,7 @@
 
 ## Onde baixar
 
-Só na página de **Releases** deste repositório. Cópias em outros sites, links por mensagem ou "versões turbinadas" não são do projeto.
+Só neste repositório (botão **Baixar o Nexo.zip** da página inicial). Cópias em outros sites, links por mensagem ou "versões turbinadas" não são do projeto.
 
 ## O que o Nexo nunca pede
 

@@ -9,7 +9,7 @@
 **Nexo** cuida de jogar: sala, fila, seleção, voz, chat e perfil.
 **Nexora** cuida de jogar melhor: runas, itens, jogadores da partida, cartinhas e gravações.
 
-### [⬇️ Baixar o Nexo.zip](../../releases/latest)
+### [⬇️ Baixar o Nexo.zip](https://github.com/beaventurini/nexo/raw/main/download/Nexo.zip)
 
 Windows 10 ou 11 · de graça · não oficial
 
@@ -23,7 +23,7 @@ Windows 10 ou 11 · de graça · não oficial
 
 ## Como usar
 
-1. Baixe o **Nexo.zip** em [Releases](../../releases/latest). Baixe só por lá.
+1. Baixe o **[Nexo.zip](https://github.com/beaventurini/nexo/raw/main/download/Nexo.zip)**. Baixe só por esta página.
 2. Descompacte a pasta inteira (por exemplo, em Documentos).
 3. Dê dois cliques em **nexo.exe**. Não precisa instalar nada.
 4. Se o Riot Client pedir login, faça **nele**. O Nexo nunca pede sua senha.
@@ -38,7 +38,7 @@ No PowerShell, na pasta do download:
 Get-FileHash .\Nexo.zip -Algorithm SHA256
 ```
 
-O código tem que ser igual ao que está escrito na página da versão. Se for diferente, não abra.
+O código tem que ser igual ao do arquivo [Nexo.zip.sha256](download/Nexo.zip.sha256). Se for diferente, não abra.
 
 ---
 

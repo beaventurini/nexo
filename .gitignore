@@ -9,6 +9,7 @@ lockfile
 *.bak
 *.tmp
 *.zip
+!download/Nexo.zip
 *.pfx
 *.pem
 *.key

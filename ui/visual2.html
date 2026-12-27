@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html data-visual="2" lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Nexo</title>
+<link id="iconeJanela" rel="icon" type="image/x-icon" sizes="any" href="icone.ico?v=4">
+<script src="migrar.js"></script>
+<script src="escolherVisual.js"></script>
+<link rel="stylesheet" href="estilo2.css">
+<link rel="stylesheet" href="conversas.css">
+<link rel="stylesheet" href="menuDireito.css">
+<link rel="stylesheet" href="perfil.css">
+<link rel="stylesheet" href="amigosGerenciar.css">
+<link rel="stylesheet" href="passe.css">
+<link rel="stylesheet" href="loja.css"><!-- loja -->
+</head>
+<body class="temaEscuro">
+<div id="fundoImg" class="fundo-img" hidden aria-hidden="true"></div>
+
+<header class="topo">
+  <div class="marca"><img class="logo" src="icone-32.png" width="24" height="24" alt=""> Nexo</div>
+  <span id="statusConexao" class="pilula">Procurando o LoL…</span>
+  <div class="espaco"></div>
+  <button id="btAparencia" class="bt pequeno fantasma" aria-haspopup="dialog">⚙ Configurações</button>
+  <div class="grupo-janela" role="group" aria-label="Janela do LoL" title="A janela grande do LoL: loja, perfil, coleção e missões">
+    <span class="mini suave">Janela do LoL</span>
+    <button id="btAbrirUx" class="bt pequeno fantasma" title="Abre a janela grande do LoL (loja, baú, missões...)">Abrir</button>
+    <button id="btFecharUx" class="bt pequeno">Fechar</button>
+  </div>
+</header>
+
+<div class="corpo">
+<main id="principal">
+
+  <!-- CONVITES RECEBIDOS (aceitar/recusar só com clique) -->
+  <div id="convitesRecebidos" class="convites-recebidos" hidden></div>
+
+  <!-- CONECTANDO -->
+  <section id="telaConectando" class="tela centro">
+    <div id="conectandoGiro" class="carregando" aria-hidden="true"></div>
+    <h1 id="conectandoTitulo">Procurando o LoL…</h1>
+    <p id="conectandoLogin" class="aviso-login" hidden>🔑 <b>Faça login no Riot Client</b><br><span class="mini">A janela de login da Riot está aberta. Depois de entrar, esta janela conecta sozinha.</span></p>
+    <p id="conectandoTexto" class="suave">Abra o League of Legends e faça login. Esta janela conecta sozinha.</p>
+    <button id="btAbrirLol" class="bt primario" hidden>Abrir LoL</button>
+  </section>
+
+  <!-- INÍCIO -->
+  <section id="telaInicio" class="tela" hidden>
+    <div id="perfil" class="perfil"></div>
+    <div id="atalhosTelas" class="atalhos-telas">
+      <button id="btPasse" class="bt pequeno" title="Níveis e recompensas do passe de batalha, com resgate">Passe</button>
+    </div>
+    <div id="avisoPenalidade" class="aviso-penalidade" hidden>
+      <span class="ap-icone">⏳</span>
+      <span class="ap-texto"><b>Fila bloqueada</b><small id="penMotivo">por sair de uma seleção de campeões</small></span>
+      <span id="penTempo" class="ap-tempo">0:00</span>
+    </div>
+    <h2>O que vamos jogar?</h2>
+    <p class="suave dica-inicio">Escolha um modo e crie a sala. A busca só começa depois, dentro dela.</p>
+    <div class="abas-filas" role="tablist" aria-label="Tipos de partida">
+      <button class="aba" role="tab" data-aba-fila="jogar">Jogar</button>
+      <button class="aba" role="tab" data-aba-fila="coop">Contra a IA</button>
+      <button class="aba" role="tab" data-aba-fila="treino">Personalizada e treino</button>
+      <button class="aba" role="tab" data-aba-fila="historico">Histórico de partidas</button>
+    </div>
+    <div id="listaFilas" class="filas"></div>
+    <div class="treino" id="boxTreino">
+      <h3 title="Partidas que você mesmo cria: não precisam esperar na fila e não valem pontos">Jogar sem esperar fila</h3>
+      <button class="bt" data-treino="treino">Ferramenta de treino</button>
+      <button class="bt" data-treino="classico" title="Summoner's Rift, 5 contra 5, escolha às cegas, sem senha">Sala rápida (às cegas)</button>
+    </div>
+    <div id="abaHistorico" hidden>
+      <div id="histVazio">
+        <p id="histTexto" class="suave" role="status">Carregando suas partidas…</p>
+        <button class="bt" id="btHistTentar" hidden>Tentar de novo</button>
+      </div>
+      <div id="boxHistorico" class="historico" hidden>
+        <ul id="listaHistorico" class="lista-historico"></ul>
+      </div>
+    </div>
+  <p class="aviso-riot suave mini">Nexo isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.<br>Projeto de fã, não oficial: a Riot Games não apoia nem aprova o Nexo.</p>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="telaLobby" class="tela" hidden>
+    <div class="linha-titulo">
+      <h2 id="lobbyFila">Sala</h2>
+      <button id="btMudarModo" class="bt pequeno" title="Troca o modo de jogo sem desfazer a sala: ninguém precisa ser convidado de novo" hidden>Mudar modo</button>
+      <div id="lobbyAcesso" class="lobby-acesso" hidden></div>
+      <button id="btSairLobby" class="bt fantasma pequeno">Sair da sala</button>
+    </div>
+    <ul id="lobbyMembros" class="membros"></ul>
+    <button id="btProcurar" class="bt grande primario">Procurar partida</button>
+    <p id="lobbyDica" class="suave"></p>
+  </section>
+
+  <!-- FILA -->
+  <section id="telaFila" class="tela centro" hidden>
+    <p class="suave" id="filaTitulo">Procurando partida</p>
+    <div id="filaTempo" class="relogio">0:00</div>
+    <p id="filaEstimativa" class="suave"></p>
+    <button id="btSairFila" class="bt grande">Parar de procurar</button>
+  </section>
+
+  <!-- PARTIDA ENCONTRADA -->
+  <section id="telaPartida" class="tela centro" hidden>
+    <h1>Partida encontrada!</h1>
+    <div id="partidaContagem" class="contagem">10</div>
+    <div id="partidaBotoes" class="botoes-partida">
+      <button id="btAceitar" class="bt enorme primario">Aceitar</button>
+      <button id="btRecusar" class="bt enorme perigo">Recusar</button>
+    </div>
+    <p id="partidaAceita" class="sucesso" hidden>Você aceitou. Esperando os outros jogadores…</p>
+  </section>
+
+  <!-- SELEÇÃO DE CAMPEÕES -->
+  <section id="telaSelecao" class="tela selecao" hidden>
+    <!-- topo: fase + banidos + relógio grande -->
+    <div class="sel-cabeca">
+      <div class="sel-bans" title="Campeões banidos pelo seu time">
+        <span class="mini suave">Banidos</span>
+        <div id="listaBans" class="bans"></div>
+      </div>
+      <div class="sel-titulo">
+        <h2 id="selecaoTitulo">Escolha seu campeão</h2>
+        <p id="selecaoSub" class="suave"></p>
+      <div class="relogio-box">
+        <div id="selecaoFaseRelogio" class="relogio-fase" title="O que fazer agora"></div>
+        <div id="selecaoTempo" class="relogio-sel">30</div>
+        <progress id="selecaoBarra" class="barra-tempo" max="1" value="1" hidden></progress>
+      </div>
+      </div>
+      <div class="sel-bans do-inimigo" id="bansInimigo" title="Campeões banidos pelo time inimigo">
+        <span class="mini suave">Banidos pelo inimigo</span>
+        <div id="listaBansInimigo" class="bans"></div>
+      </div>
+    </div>
+
+    <!-- lista de prioridade: contagem para travar sozinho, com Cancelar -->
+    <div id="autoTrava" class="auto-trava" hidden>
+      <span id="autoTexto" class="auto-texto">Travando…</span>
+      <span id="autoSeg" class="auto-seg">5</span>
+      <button id="btAutoCancelar" class="bt perigo">Cancelar</button>
+    </div>
+
+    <div class="sel-meio">
+      <!-- sua equipe (na Arena: você + parceiros) -->
+      <aside class="sel-equipe">
+        <h3 id="tituloEquipe">Sua equipe</h3>
+        <ul id="meuTime" class="equipe"></ul>
+      </aside>
+
+      <!-- grade com busca e filtros -->
+      <div class="sel-centro">
+        <!-- uma linha só: funções (Mago, Assassino…) à esquerda; Aleatório / Bravura / Só disponíveis à direita -->
+        <div class="filtros">
+          <input id="buscaCampeao" class="busca busca-grade" type="search" placeholder="Buscar campeão" autocomplete="off">
+          <button id="btAleatorio" class="bt pequeno" title="Escolhe um campeão ao acaso entre os que aparecem na grade">🎲 Aleatório</button>
+          <button id="btBravura" class="bt pequeno bravura" hidden title="Sorteia e TRAVA na hora, com bônus">🔥 Bravura</button>
+          <label id="rotSoDisp" class="so-disp" hidden title="Esconde os campeões que não dá para escolher nesta fila"><input id="soDisp" type="checkbox" checked> Só disponíveis</label>
+          <div id="filtroFuncoes" class="chips"></div>
+        </div>
+        <div id="faixaDestaques" class="faixa-destaques" hidden></div>
+        <div id="gradeCampeoes" class="grade-campeoes"></div>
+      </div>
+
+      <!-- time inimigo à direita, como no client -->
+      <aside id="inimigoTopo" class="sel-inimigo" title="Time inimigo" hidden>
+        <h3>Inimigos</h3>
+        <div id="listaInimigo" class="inimigo-lista"></div>
+      </aside>
+    </div>
+
+    <!-- pedidos de troca com aliados (recebidos: aceitar/recusar; enviados: cancelar).
+         Fica entre a grade e a parte de baixo (pedido 19/12): sem pedidos, some sem deixar buraco. -->
+    <div id="pedidosTroca" class="pedidos-troca" hidden aria-live="polite"></div>
+
+    <!-- baixo: prévia + skins + feitiços/runas + confirmar -->
+    <div class="sel-baixo">
+      <div id="previa" class="previa"></div>
+      <button id="btConfirmar" class="bt grande primario" disabled>Confirmar</button>
+      <div class="sel-baixo-meio">
+        <div id="skins" class="skins"></div>
+        <div id="cromas" class="cromas"></div>
+        <div id="boxFeiticos" class="feiticos-runas">
+          <div id="rotFeiticos" class="secao-feiticos" role="group" aria-labelledby="titFeiticos">
+            <b id="titFeiticos">Feitiços</b>
+            <label for="feitico1"><span>1º espaço</span><select id="feitico1"></select></label>
+            <button id="btInverterFeiticos" type="button" class="bt pequeno fantasma" title="Trocar os dois de lugar" aria-label="Trocar os dois feitiços de lugar">⇄</button>
+            <label for="feitico2"><span>2º espaço</span><select id="feitico2"></select></label>
+          </div>
+          <small id="avisoGolpear" class="suave" hidden>Atenção: no Summoner's Rift só quem está na Selva pode levar Golpear.</small>
+          <div id="rotRunas" class="secao-feiticos secao-runas" role="group" aria-labelledby="titRunas">
+            <label for="paginaRunas"><span id="titRunas">Página de runas</span><select id="paginaRunas"></select></label>
+          </div>
+          <button id="btBuild" type="button" class="bt-build" aria-haspopup="dialog" title="Abre a janela que busca na internet as runas e os itens mais usados"><svg class="ico-build" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 2.8l6.6 3.9v7.4l-6.6 3.9-6.6-3.9V6.7z"/><path d="M10.5 6.6l2.6 3.8-2.6 3.8-2.6-3.8z"/><path d="M16.6 16.6l4.4 4.4"/></svg><span><b>Runas e build</b><small id="buildEstado">Buscar na internet</small></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EM JOGO -->
+  <section id="telaJogo" class="tela centro" hidden>
+    <h1>Em partida</h1>
+    <p class="suave">Bom jogo! Esta janela fica quietinha até a partida acabar.</p>
+  </section>
+
+  <!-- RECONECTAR -->
+  <section id="telaReconectar" class="tela centro" hidden>
+    <h1>Você saiu de uma partida</h1>
+    <p class="suave">A partida ainda está rolando. Volte agora para não deixar o time na mão.</p>
+    <button id="btReconectar" class="bt enorme primario">Voltar para a partida</button>
+  </section>
+
+  <!-- FIM DE JOGO -->
+  <!-- PÓS-JOGO (fim da partida ou partida antiga do histórico) -->
+  <section id="telaFim" class="tela posjogo" hidden>
+    <div class="pj-cabeca">
+      <div class="pj-titulo">
+        <h1 id="fimTitulo">Partida terminada</h1>
+        <p id="fimTexto" class="suave"></p>
+      </div>
+      <div class="pj-botoes">
+        <button id="btJogarDeNovo" class="bt primario">Jogar de novo</button>
+        <button id="btVoltarInicio" class="bt">Voltar ao início</button>
+        <button id="btFecharPartida" class="bt" hidden>← Voltar</button>
+      </div>
+    </div>
+    <div id="voltaSala" class="auto-trava" hidden>
+      <span id="voltaSalaTexto" class="auto-texto"></span>
+      <button id="btVoltaCancelar" class="bt">Cancelar</button>
+    </div>
+    <section id="pjHonra" aria-labelledby="pjHonraTitulo" hidden>
+      <div class="pj-cabeca">
+        <h2 id="pjHonraTitulo">Quem você quer honrar?</h2>
+        <span id="pjHonraSaldo" class="suave" role="status"></span>
+        <button id="pjHonraPular" class="bt pequeno">Pular</button>
+      </div>
+      <div id="pjHonraOpcoes"></div>
+    </section>
+    <div class="pj-opcoes">
+      <span id="pjDica" class="mini suave">Clique no nome de uma coluna para ordenar. O maior número de cada coluna fica destacado.</span>
+      <label class="chave mini" title="Mostra também dano recebido, mitigado, cura, escudos e farm"><input type="checkbox" id="optPosDetalhado"> Mostrar mais números</label>
+      <label class="chave mini soPosDetalhado"><input type="checkbox" id="pjJuntar"> Comparar todos juntos</label>
+    </div>
+    <div id="pjTabela" class="pj-tabela"><p class="suave">As estatísticas aparecem aqui quando o jogo liberar.</p></div>
+  </section>
+
+</main>
+
+<aside class="lateral">
+  <section class="painel foraSelecao" id="painelPerfil"><div id="perfil" class="perfil"></div></section>
+  <section class="painel" id="painelVoice">
+    <div class="linha-titulo">
+      <h3 id="voiceTitulo">Voz do grupo</h3>
+      <span id="voiceStatus" class="suave mini">Fora da sala</span>
+    </div>
+    <div class="voice-botoes">
+      <button id="btVoiceEntrar" class="bt pequeno">Entrar na voz</button>
+      <button id="btVoiceMutar" class="bt pequeno" hidden>Mutar</button>
+    </div>
+    <label class="chave voice-mudo" title="Vale para o botão Entrar e para quando o LoL entra na voz sozinho"><input type="checkbox" id="optVoiceMudo"> Entrar com o microfone mutado</label>
+    <ul id="voiceLista" class="voice-lista"></ul>
+    <div id="boxEquipe" hidden>
+      <div class="linha-titulo">
+        <h3>Voz da equipe</h3>
+        <span id="equipeStatus" class="suave mini">Desconectada</span>
+      </div>
+      <div class="voice-botoes">
+        <button id="btEquipeEntrar" class="bt pequeno">Entrar na voz</button>
+        <button id="btEquipeMutar" class="bt pequeno" hidden>Mutar mic</button>
+      </div>
+      <ul id="equipeLista" class="voice-lista"></ul>
+    </div>
+  </section>
+
+  <!-- pedido 20/12: chat de texto da sala (aparece só numa sala ou na seleção) -->
+  <section class="painel" id="painelChat" hidden>
+    <div class="linha-titulo">
+      <h3>Chat</h3>
+      <span id="chatStatus" class="suave mini"></span>
+      <span class="chat-botoes">
+        <button id="btChatPrender" class="bt-recolher" title="Prender de volta na tela" aria-label="Prender o chat de volta na tela" hidden>📌</button>
+        <button id="btChatJanela" class="bt-recolher" title="Abrir o chat em outra janela" aria-label="Abrir o chat em outra janela">⧉</button>
+      </span>
+    </div>
+    <div id="chatAlca" class="chat-alca" role="separator" aria-orientation="horizontal" aria-label="Altura do chat" tabindex="0"
+      title="Arraste para mudar a altura do chat (duplo clique: tamanho padrão)"></div>
+    <p id="chatAviso" class="chat-aviso mini" role="status" hidden></p>
+    <ul id="chatLista" class="chat-lista" aria-live="polite"></ul>
+    <form id="formChat" class="chat-form" autocomplete="off">
+      <input id="chatTexto" type="text" maxlength="200" placeholder="Escrever para a sala..." aria-label="Mensagem para a sala">
+      <button class="bt pequeno" id="btChatEnviar">Enviar</button>
+    </form>
+    <!-- mensagens rápidas: embaixo da caixa; travam alguns segundos depois de cada clique; somem na seleção -->
+    <div class="chat-rapido" id="chatRapido">
+      <!-- os 4 botões vêm da config (chat.js) -->
+    </div>
+  </section>
+
+  <!-- pedido 19/12: na seleção, o aceite automático e o dodge ficam aqui do lado -->
+  <section class="painel soSelecao" id="painelPartida">
+    <h3>Partida</h3>
+    <label class="chave" title="Se for dar dodge e não quiser cair em outra partida, desligue aqui"><input type="checkbox" id="optAceite3"> Aceitar partida sozinho</label>
+    <button id="btDodge" class="bt pequeno largo bt-dodge-lado" title="É o dodge. Dá punição: um tempo sem poder entrar em fila">Sair da seleção</button>
+  </section>
+
+  <section class="painel soSelecao" id="painelEquipes">
+    <h3 id="tituloOutras">Outras equipes</h3>
+    <div id="outrasEquipes" class="outras"></div>
+  </section>
+
+  <section class="painel foraSelecao" id="painelAmigos">
+    <h3>Amigos <span id="amigosQtd"></span> <button id="btNaoLidas" class="nao-lidas" hidden></button></h3>
+    <button id="btGerenciarAmigos" class="bt pequeno largo">Adicionar ou gerenciar amigos</button>
+    <ul id="amigosLista" class="amigos"></ul>
+    <div class="amigos-pe"><label class="chave" title="Mostra também quem está offline, apagado."><input type="checkbox" id="optAmigosOffline"> Mostrar offline</label><button id="btNovaPasta" class="bt pequeno fantasma" title="Cria uma pasta para organizar os amigos">+ Pasta</button></div>
+  </section>
+
+  <section class="painel foraSelecao" id="painelAutomatico">
+    <h3>Automático</h3>
+    <label class="chave" title="Quando achar partida, o Nexo aceita por você"><input type="checkbox" id="optAceite"> Aceitar partida sozinho</label>
+    <label class="chave" title="Ao confirmar o campeão, busca na internet e coloca as runas, os itens e os feitiços mais usados"><input type="checkbox" data-build-auto> Runas, itens e feitiços sozinho</label>
+    <button class="bt pequeno largo linha-config" data-abrir="dlgPrioridade">Escolher e banir <small id="resumoPrio"></small></button>
+    <label class="volta-opcao" title="Quando a partida termina, volta para a mesma sala, com o grupo. O tempo conta a partir do placar e dá para cancelar. Não entra na fila sozinho.">Voltar para a sala depois da partida
+      <select class="busca" id="optVoltarSala">
+        <option value="0">Não voltar sozinho</option>
+        <option value="10">Depois de 10 segundos</option>
+        <option value="20">Depois de 20 segundos</option>
+        <option value="30">Depois de 30 segundos</option>
+        <option value="60">Depois de 1 minuto</option>
+        <option value="120">Depois de 2 minutos</option>
+        <option value="300">Depois de 5 minutos</option>
+      </select></label>
+    <button class="bt pequeno largo linha-config" data-abrir="dlgHonra">Honrar no pós-jogo <small id="resumoHonra"></small></button>
+  </section>
+</aside>
+</div>
+
+<!-- JANELA: trocar ícone do perfil -->
+<dialog id="dlgBuild" class="dlg grande" aria-labelledby="buildTitulo">
+  <div class="dlg-cabeca">
+    <span id="buildFoto"></span>
+    <div class="build-cab"><h2 id="buildTitulo">Nexora</h2><span id="buildNumeros"></span></div>
+    <button class="bt pequeno fantasma" data-fechar>Fechar</button>
+  </div>
+  <div id="rotBuildRota" class="chips" role="group" aria-label="Rota" hidden></div>
+  <p id="buildInfo" class="suave" role="status"></p>
+  <div class="build-duas"><div id="buildRunas" class="build-runas"></div><div id="buildItens" class="build-itens"></div></div>
+  <div id="buildTrocar" class="build-trocar" hidden>
+    <span>Você não tem página de runas livre. Qual pode ser <b>substituída</b>? As runas atuais dela serão perdidas.</span>
+    <select id="buildPagina" aria-label="Página a substituir"></select>
+    <button id="btBuildTrocar" class="bt pequeno perigo">Substituir</button>
+  </div>
+  <div class="dlg-rodape">
+    <label class="chave" title="Da próxima vez, coloca a opção mais usada assim que você confirmar o campeão"><input type="checkbox" data-build-auto> Colocar sozinho sempre</label>
+    <span id="buildFonte" class="mini suave" hidden>Dados: OP.GG</span>
+    <button id="btBuildItens" class="bt" hidden>Só itens</button>
+    <button id="btBuildRunas" class="bt" hidden>Só runas</button>
+    <button id="btBuildTudo" class="bt primario" hidden>Importar runas e itens</button>
+  </div>
+</dialog>
+
+<dialog id="dlgPerfil" class="dlg" aria-labelledby="perfilTitulo">
+  <div class="dlg-cabeca">
+    <h2 id="perfilTitulo">Perfil</h2>
+    <button class="bt pequeno fantasma" data-fechar>Fechar</button>
+  </div>
+  <div id="perfilCorpo"></div>
+</dialog>
+
+<!-- JANELA: passe de batalha (passe.js) -->
+<dialog id="dlgPasse" class="dlg grande" aria-labelledby="passeTitulo">
+  <div class="dlg-cabeca">
+    <h2 id="passeTitulo">Passe de batalha</h2>
+    <button class="bt pequeno fantasma" data-fechar>Fechar</button>
+  </div>
+  <div id="passeAbas" class="abas-filas" role="tablist" aria-label="Passes ativos" hidden></div>
+  <div id="passeConteudo" hidden>
+    <h3 id="passeNome" class="passe-nome"></h3>
+    <p id="passeResumo" class="suave"></p>
+    <progress id="passeBarra" class="barra-tempo" max="1" value="0" aria-labelledby="passeXp"></progress>
+    <p id="passeXp" class="mini suave"></p>
+    <p id="passeEscolha" class="passe-escolha" hidden>Este passe tem recompensa para você escolher. Abra a janela do LoL para escolher e resgatar.</p>
+    <ul id="passeLista" class="passe-lista"></ul>
+  </div>
+  <p id="passeStatus" role="status"></p>
+  <button id="btPasseTentar" class="bt pequeno" hidden>Tentar de novo</button>
+  <div class="dlg-rodape">
+    <button id="btPasseLol" class="bt fantasma" title="Para comprar passe ou níveis e escolher recompensas">Abrir janela do LoL</button>
+    <button id="btPasseResgatar" class="bt primario" disabled>Nada para resgatar</button>
+  </div>
+</dialog>
+
+<dialog id="dlgIcones" class="dlg">
+  <div class="dlg-cabeca">
+    <h2>Trocar ícone do perfil</h2>
+    <button class="bt pequeno fantasma" data-fechar>Fechar</button>
+  </div>
+  <input id="buscaIcone" class="busca" type="search" placeholder="Buscar pelo nome ou número do ícone" autocomplete="off">
+  <div id="gradeIcones" class="grade-icones"></div>
+  <p id="iconesInfo" class="mini suave"></p>
+</dialog>
+
+<dialog id="dlgHonra" class="dlg" aria-labelledby="tituloHonra">
+  <div class="dlg-cabeca"><h2 id="tituloHonra">Honrar no pós-jogo</h2></div>
+  <div class="cartoes-op" role="radiogroup" aria-labelledby="tituloHonra">
+    <label class="cartao-op"><input type="radio" name="modoHonra" value="manual"><span><b>Eu escolho</b><small>Aparece depois da partida</small></span></label>
+    <label class="cartao-op"><input type="radio" name="modoHonra" value="amigos"><span><b>Meus amigos</b><small>Na ordem que eu montar</small></span></label>
+    <label class="cartao-op"><input type="radio" name="modoHonra" value="aliados"><span><b>Um aliado</b><small>Sorteado do meu time</small></span></label>
+    <label class="cartao-op"><input type="radio" name="modoHonra" value="todos"><span><b>Qualquer um</b><small>Pode ser adversário</small></span></label>
+    <label class="cartao-op"><input type="radio" name="modoHonra" value="ignorar"><span><b>Ninguém</b><small>Não envia honra</small></span></label>
+  </div>
+  <div id="honraAmigos" class="duas" hidden>
+    <section>
+      <h3>Ordem de prioridade</h3>
+      <p class="suave">Vai para o primeiro que jogou com você. Arraste para mudar.</p>
+      <ol id="honraLista" class="ordem"></ol>
+    </section>
+    <section>
+      <h3>Adicionar</h3>
+      <p class="suave">Uma pasta inteira ou um por um.</p>
+      <div id="honraOpcoes" class="opcoes-add"></div>
+    </section>
+  </div>
+  <div class="dlg-rodape">
+    <span id="honraStatus" class="suave cfg-status" role="status"></span>
+    <button class="bt primario" data-fechar>Pronto</button>
+  </div>
+</dialog>
+
+<dialog id="dlgFavoritos" class="dlg" aria-labelledby="tituloFav">
+  <div class="dlg-cabeca"><h2 id="tituloFav">Campeões favoritos</h2></div>
+  <p class="suave">Escolha a rota e clique nos campeões. Um campeão pode ser favorito em mais de uma rota.</p>
+  <div id="favAbas" class="abas-filas" role="tablist" aria-label="Rota"></div>
+  <input id="buscaFav" class="busca" type="search" placeholder="Buscar campeão" aria-label="Buscar campeão" autocomplete="off">
+  <div id="gradeFav" class="grade-campeoes"></div>
+  <div class="dlg-rodape"><button class="bt primario" data-fechar>Pronto</button></div>
+</dialog>
+
+<div id="popFav" class="pop-fav" popover aria-labelledby="popFavTitulo"><b id="popFavTitulo"></b><div id="popFavRotas" class="chips"></div></div>
+
+<dialog id="dlgPasta" class="dlg" aria-labelledby="pastaTitulo">
+  <form id="formPasta" autocomplete="off" novalidate>
+    <h2 id="pastaTitulo">Nova pasta</h2>
+    <label class="campo">Nome <input id="pastaNome" type="text" maxlength="24" placeholder="Ex.: Duo, Faculdade, Clash"></label>
+    <p id="pastaErro" class="perigo-texto mini" role="alert"></p>
+    <b>Quem fica nela</b>
+    <div id="pastaAmigos" class="opcoes-add"></div>
+    <div class="dlg-rodape">
+      <button type="button" id="btPastaApagar" class="bt perigo" hidden>Apagar pasta</button>
+      <button type="button" class="bt fantasma" data-fechar>Cancelar</button>
+      <button id="btPastaSalvar" class="bt primario">Criar pasta</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- JANELA: privacidade (opções do LoL dentro da partida: chat /all e nicks) -->
+<!-- JANELA: client (janelas do LoL e da Riot) — pedido 20/12 -->
+<dialog id="dlgClient" class="dlg" aria-labelledby="tituloClient">
+  <div class="dlg-cabeca">
+    <h2 id="tituloClient">Janelas e inicialização</h2>
+  </div>
+  
+  <h3>Ao ligar</h3>
+  <label class="chave"><input type="checkbox" id="optWindows"><span>Iniciar o Nexo com o Windows<small>Abre sozinho quando você liga o PC.</small></span></label>
+  <label class="chave"><input type="checkbox" id="optAbrirLol"><span>Abrir o LoL junto com o Nexo<small>Você só faz o login.</small></span></label>
+  <h3>Janela do LoL</h3>
+  <p class="mini suave">A janela grande, com loja, perfil e coleção. Fila e partida funcionam sem ela.</p>
+  <label class="chave"><input type="checkbox" id="optFecharUx"><span>Fechar uma vez, ao conectar<small>Se o LoL abrir de novo depois, ela fica aberta.</small></span></label>
+  <label class="chave"><input type="checkbox" id="optManter2"><span>Manter sempre fechada <span id="manterPausado" class="pilula pausado" hidden title="Você abriu a janela do LoL. A opção volta a valer quando você clicar em &quot;Fechar janela do LoL&quot;.">pausado</span><small>Fecha de novo toda vez que o LoL reabrir sozinho.</small></span></label>
+  <h3>Janela da Riot</h3>
+  <p class="mini suave">A janela de login, que usa uns 600 MB. Chat e amigos funcionam sem ela.</p>
+  <label class="chave"><input type="checkbox" id="optFecharRiot"><span>Fechar ao conectar<small>Fecha sozinha depois do seu login.</small></span></label>
+  <div class="fundo-linha">
+    <button id="btAbrirRiot" class="bt pequeno fantasma">Abrir agora</button>
+    <button id="btFecharRiot" class="bt pequeno fantasma">Fechar agora</button>
+  </div>
+  <h3>Logs (para suporte)</h3>
+  <label class="chave" title="Salva o que o Nexo faz em arquivos (um por dia, guardados por 7 dias). Senhas e chaves nunca entram."><input type="checkbox" id="optLogs"> Salvar logs</label>
+  <div class="fundo-linha">
+    <button id="btPastaLogs" class="bt pequeno fantasma">Abrir pasta dos logs</button>
+    <span class="mini suave">Ligue quando algo der errado e mande os arquivos.</span>
+  </div>
+  <div class="dlg-rodape"><button class="bt primario" data-fechar>Pronto</button></div>
+</dialog>
+
+<!-- JANELA: mensagens prontas do chat da sala (pedido 23/12) -->
+<dialog id="dlgChat" class="dlg" aria-labelledby="tituloChat">
+  <div class="dlg-cabeca">
+    <h2 id="tituloChat">Mensagens prontas</h2>
+  </div>
+  <p class="mini suave">São os 4 botões do chat da sala. O que aparece no botão pode ser diferente da mensagem enviada.</p>
+  <form id="formMensagens" autocomplete="off">
+    <div id="mensagensCampos" class="mensagens-campos"></div>
+    <div class="dlg-rodape">
+      <button type="button" class="bt fantasma" id="btMensagensPadrao">Restaurar padrão</button>
+      <span id="chatSalvo" class="suave cfg-status" role="status"></span>
+      <button type="button" class="bt primario" data-fechar>Pronto</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Conversa privada: painel solto (não é janela modal, para nunca travar o "Aceitar partida") -->
+<section id="painelConversa" class="conversa" aria-labelledby="conversaNome" hidden>
+  <div class="conversa-topo">
+    <h3 id="conversaNome"></h3>
+    <button class="bt pequeno fantasma" id="btConversaFechar" aria-label="Fechar conversa">✕</button>
+  </div>
+  <p id="conversaAviso" class="chat-aviso mini" role="status" hidden></p>
+  <ul id="conversaLista" class="chat-lista" aria-live="polite"></ul>
+  <form id="formConversa" class="chat-form" autocomplete="off">
+    <input id="conversaTexto" type="text" maxlength="200" placeholder="Escrever mensagem..." aria-label="Mensagem para o amigo">
+    <button class="bt pequeno" id="btConversaEnviar">Enviar</button>
+  </form>
+</section>
+
+<!-- JANELA: avisos por fase (pedido 20/12): funcionam mesmo com a janela do Nexo fechada (só o ícone perto do relógio). -->
+<dialog id="dlgAvisos" class="dlg" aria-labelledby="tituloAvisos">
+  <div class="dlg-cabeca">
+    <h2 id="tituloAvisos">Avisos</h2>
+  </div>
+  <p class="mini suave">O que fazer em cada momento, mesmo com o Nexo fechado no ícone perto do relógio. "Notificação" mostra um aviso no canto da tela; clicar nele abre o Nexo.</p>
+  <div class="avisos-grade" id="avisosGrade">
+    <label for="aviso-fila">Entrou na fila</label><select class="busca" id="aviso-fila" data-aviso="fila"></select>
+    <label for="aviso-aceitar">Partida encontrada</label><select class="busca" id="aviso-aceitar" data-aviso="aceitar"></select>
+    <label for="aviso-intencao">Hora de mostrar seu campeão</label><select class="busca" id="aviso-intencao" data-aviso="intencao"></select>
+    <label for="aviso-banimento">Sua vez de banir</label><select class="busca" id="aviso-banimento" data-aviso="banimento"></select>
+    <label for="aviso-escolha">Sua vez de escolher</label><select class="busca" id="aviso-escolha" data-aviso="escolha"></select>
+    <label for="aviso-preparacao">Últimos ajustes (runas e feitiços)</label><select class="busca" id="aviso-preparacao" data-aviso="preparacao"></select>
+  </div>
+  <button class="bt pequeno" id="btTestarAviso" title="Mostra uma notificação de exemplo no canto da tela">Testar notificação</button>
+  <div class="dlg-rodape"><button class="bt primario" data-fechar>Pronto</button></div>
+</dialog>
+
+<dialog id="dlgPrivacidade" class="dlg" aria-labelledby="tituloPrivacidade">
+  <div class="dlg-cabeca">
+    <h2 id="tituloPrivacidade">Privacidade na partida</h2>
+  </div>
+  <p class="mini suave">São as mesmas opções das Configurações do LoL. As mudanças valem a partir da próxima partida.</p>
+  <p class="mini aviso-partida" id="privEmPartida" hidden>Você está em partida: dá para mudar só antes ou depois do jogo.</p>
+  <div id="privOpcoes">
+    <h3>Chat</h3>
+    <label class="priv-linha" title="Quais mensagens aparecem no chat da partida. É a opção Alterar visibilidade do chat do LoL">Visibilidade do chat
+      <select class="busca" data-priv="ChatChannelVisibility">
+        <option value="2">Todos (com /all)</option>
+        <option value="1">Só a minha equipe</option>
+        <option value="0">Só o meu grupo</option>
+      </select>
+    </label>
+    <label class="chave"><input type="checkbox" data-priv="HideEnemySummonerEmotes"> Esconder emotes dos adversários</label>
+    <h3>Nicks</h3>
+    <label class="chave" title="Os outros jogadores aparecem com o nome do campeão no chat, no placar e nos avisos de abate"><input type="checkbox" data-priv="HidePlayerNames"> Esconder o nick dos outros jogadores</label>
+    <label class="chave" title="No placar (tecla Tab) aparece o nick em vez do nome do campeão"><input type="checkbox" data-priv="ShowSummonerNamesInScoreboard"> Mostrar nicks no placar (Tab)</label>
+    <label class="priv-linha">Em cima da barra de vida
+      <select class="busca" data-priv="ShowSummonerNames">
+        <option value="1">Nick do jogador</option>
+        <option value="2">Nome do campeão</option>
+        <option value="0">Nada</option>
+      </select>
+    </label>
+  </div>
+  <p class="mini suave" id="privStatus" aria-live="polite"></p>
+  <div id="filtroVoz">
+    <h3>Filtro de voz</h3>
+    <p class="mini suave">Muda como os outros ouvem você na voz do LoL. São as Skins de Voz do próprio LoL. Vale na hora.</p>
+    <label class="priv-linha">Minha voz
+      <select class="busca" id="filtroVozQual" disabled><option value="">Normal (sem filtro)</option></select>
+    </label>
+    <label class="priv-linha" title="Quem não estiver nesta opção ouve a sua voz de verdade">Quem ouve com filtro
+      <select class="busca" id="filtroVozQuem" disabled>
+        <option value="grupoETime">Meu grupo e meu time</option>
+        <option value="time">Só o time, na partida</option>
+        <option value="ninguem">Ninguém</option>
+      </select>
+    </label>
+    <button class="bt pequeno" id="btFiltroTestar" disabled title="Você fala e se ouve com o filtro. Use fone, para o som não voltar no microfone. Para sozinho em 30 segundos.">Ouvir como fica</button>
+    <p class="mini suave" id="filtroVozStatus" aria-live="polite"></p>
+  </div>
+  <div class="dlg-rodape"><button class="bt primario" data-fechar>Pronto</button></div>
+</dialog>
+
+<!-- JANELA: lista de prioridade -->
+<dialog id="dlgPrioridade" class="dlg" aria-labelledby="tituloPrio">
+  <div class="dlg-cabeca">
+    <h2 id="tituloPrio">Escolher e banir sozinho</h2>
+    <label class="interruptor"><input type="checkbox" role="switch" id="prioAtivo" aria-label="Escolher e banir sozinho"><span class="trilho" aria-hidden="true"></span><b id="prioLigado">Desligado</b></label>
+  </div>
+  <div class="abas-filas" role="tablist" aria-label="Qual lista">
+    <button class="aba" role="tab" data-prio-alvo="picks">Escolher <span class="qtd"></span></button>
+    <button class="aba" role="tab" data-prio-alvo="bans">Banir <span class="qtd"></span></button>
+  </div>
+  <div class="duas">
+    <section>
+      <p class="suave" id="prioDica"></p>
+      <ol id="prioLista" class="ordem"></ol>
+    </section>
+    <section>
+      <input id="buscaPrio" class="busca" type="search" placeholder="Buscar campeão" aria-label="Buscar campeão" autocomplete="off">
+      <div id="gradePrio" class="grade-campeoes"></div>
+    </section>
+  </div>
+  <div class="dlg-rodape">
+    <label>Contagem antes de travar
+      <select id="prioSegundos"><option value="3">3 s</option><option value="5">5 s</option><option value="8">8 s</option><option value="10">10 s</option></select>
+    </label>
+    <span id="prioStatus" class="suave cfg-status" role="status"></span>
+    <button class="bt primario" data-fechar>Pronto</button>
+  </div>
+</dialog>
+
+<!-- JANELA: confirmar dodge (sair da seleção) -->
+<dialog id="dlgDodge" class="dlg pequeno">
+  <h2>Sair da seleção?</h2>
+  <p>Você sai desta partida antes dela começar. No jogo, isso se chama <b>dodge</b>.</p>
+  <p class="perigo-texto" id="dodgePunicao">Você vai ficar alguns minutos sem poder entrar em fila.</p>
+  <p class="perigo-texto" id="dodgeRanqueada" hidden>Esta fila é ranqueada: você também perde pontos (PDL).</p>
+  <p class="mini" id="dodgeSemBotao"><b>Se o LoL recusar a saída</b>, o app fecha o LoL para você sair (vale a punição normal, igual a fechar à mão) e depois abre o LoL de novo sozinho.</p>
+  <p class="mini suave" id="dodgeFila">Os outros jogadores voltam para a fila. Se sair de novo no mesmo dia, o tempo de espera aumenta.</p>
+  <div class="dlg-rodape">
+    <button class="bt primario" data-fechar>Ficar na seleção</button>
+    <button id="btDodgeSegurar" class="bt perigo">Sim, sair da seleção</button>
+  </div>
+</dialog>
+
+<!-- JANELA: banir campeão que um aliado pretende jogar (pedido 20/12, igual ao aviso do client) -->
+<dialog id="dlgBanAliado" class="dlg pequeno">
+  <h2>Banir o campeão de um aliado?</h2>
+  <p id="banAliadoTexto">Um aliado pretende jogar com este campeão.</p>
+  <p class="perigo-texto">Se você banir, ninguém pode jogar com ele nesta partida.</p>
+  <div class="dlg-rodape">
+    <button class="bt primario" data-fechar>Escolher outro</button>
+    <button id="btBanAliadoSim" class="bt perigo">Banir mesmo assim</button>
+  </div>
+</dialog>
+
+<!-- JANELA: confirmar bravura (Arena) -->
+<dialog id="dlgBravura" class="dlg pequeno">
+  <h2>🔥 Modo bravura</h2>
+  <p>O jogo <b>sorteia</b> um campeão para você e <b>trava na hora</b>.</p>
+  <p class="perigo-texto">Não dá para escolher, trocar nem desfazer depois.</p>
+  <p class="mini suave">Em troca, você ganha o bônus de bravura do modo Arena.</p>
+  <div class="dlg-rodape">
+    <button class="bt fantasma" data-fechar>Voltar</button>
+    <button id="btBravuraSim" class="bt perigo alerta" title="Não dá para desfazer">Sortear e travar</button>
+  </div>
+</dialog>
+
+<!-- JANELA: mudar o modo da sala sem sair dela (ui/sala.js) -->
+<dialog id="dlgModo" class="dlg grande" aria-labelledby="modoTitulo">
+  <div class="dlg-cabeca">
+    <h2 id="modoTitulo">Mudar o modo da sala</h2>
+    <button class="bt pequeno fantasma" data-fechar>Fechar</button>
+  </div>
+  <p class="mini suave">Todos continuam na sala. Ninguém precisa ser convidado de novo.</p>
+  <div id="modoLista" class="filas"></div>
+</dialog>
+
+<div id="avisos" class="avisos" aria-live="polite"></div>
+
+<dialog id="dlgAparencia" class="dlg" aria-labelledby="tituloAparencia">
+  <div class="dlg-cabeca">
+    <h2 id="tituloAparencia">Aparência</h2>
+  </div>
+  <p class="mini suave">Tudo fica só neste computador. A foto de fundo não sai daqui.</p>
+
+  <h3>Skins</h3>
+  <p class="mini suave">Visual completo: cores, bordas, letras e efeitos. Escolher um tema abaixo tira a skin.</p>
+  <div id="skinsProntas" class="temas"></div>
+  <label class="chave escolha-visual">Visual do app
+    <select class="busca" data-visual-escolha aria-label="Visual do app"><option value="1">Visual 1 (clássico)</option><option value="2">Visual 2 (novo)</option></select>
+  </label>
+  <label class="chave" title="Neve, chuva, brilhos e outros efeitos que se mexem nas skins (prontas e importadas). Desligue se o PC for fraco."><input type="checkbox" id="optEfeitos"> Efeitos animados nas skins</label>
+
+  <h3>Tema <span class="mini suave">(só cores)</span></h3>
+  <div id="temasProntos" class="temas"></div>
+
+  <h3>Meus temas</h3>
+  <p class="mini suave">Guarde o visual que está na tela com um nome, ou importe uma skin feita por você ou por amigos (arquivo .json).</p>
+  <div id="meusTemas" class="temas"></div>
+  <div class="fundo-linha">
+    <input type="text" id="nomeTemaNovo" maxlength="40" placeholder="Nome do tema" aria-label="Nome do tema">
+    <button id="btSalvarTema" class="bt pequeno">💾 Salvar tema atual</button>
+    <label class="bt pequeno fantasma" for="arqSkin">📂 Importar skin…</label>
+    <input type="file" id="arqSkin" accept=".json,application/json" hidden>
+  </div>
+  <p id="meusTemasInfo" class="mini suave">Cada tema salvo tem ⬇ para exportar (compartilhar ou editar) e ✕ para apagar.</p>
+
+  <h3>Cores</h3>
+  <div class="cores-linha">
+    <label>Destaque <input type="color" id="corDestaque"></label>
+    <label>Fundo <input type="color" id="corFundo"></label>
+    <label>Texto <input type="color" id="corTexto"></label>
+    <button id="btCoresPadrao" class="bt pequeno fantasma">Restaurar padrão</button>
+  </div>
+  <p id="avisoContraste" class="mini" hidden></p>
+
+  <h3>Foto de fundo</h3>
+  <div class="fundo-linha">
+    <label class="bt pequeno" for="arqFundo">Escolher foto…</label>
+    <input type="file" id="arqFundo" accept="image/png,image/jpeg,image/webp" hidden>
+    <button id="btRemoverFundo" class="bt pequeno fantasma" disabled>Remover fundo</button>
+    <span id="fundoInfo" class="mini suave">PNG, JPG ou WebP, até 20 MB.</span>
+  </div>
+  <div id="fundoAjustes" class="fundo-ajustes" hidden>
+    <label>Posição ↔ <input type="range" id="fundoX" min="0" max="100" value="50"></label>
+    <label>Posição ↕ <input type="range" id="fundoY" min="0" max="100" value="50"></label>
+    <label>Zoom <input type="range" id="fundoZoom" min="100" max="250" value="100"></label>
+    <label>Escurecer <input type="range" id="fundoEscuro" min="0" max="90" value="55"></label>
+    <label>Desfoque <input type="range" id="fundoBlur" min="0" max="20" value="4"></label>
+    <label title="Deixa os quadros do client transparentes para a foto aparecer por trás. Zero = do jeito do tema.">Ver a foto pelos painéis <input type="range" id="fundoTransp" min="0" max="80" value="0"></label>
+  </div>
+  <p class="mini suave">Ao salvar um tema em "Meus temas", a foto e estes ajustes vão junto (e vão no arquivo exportado).</p>
+  <h3>Ícone</h3>
+  <label class="chave" title="Troca o ícone desta janela (na barra de tarefas) pelo desenho antigo, mais simples. A janela reabre para aplicar."><input type="checkbox" id="usarIconeRaiz"> Usar o ícone antigo (mais simples)</label>
+  <div class="aviso-icone">
+    <img id="avisoIconeImg" src="icone.png" alt="Ícone da notificação" width="44" height="44">
+    <div>
+      <div>Ícone da notificação <span class="mini suave">(aviso no canto da tela)</span></div>
+      <div class="aviso-icone-bts">
+        <button class="bt pequeno" id="btAvisoIconeEscolher" title="Escolha uma imagem do computador (PNG, JPG, GIF, WebP...)">Escolher imagem</button>
+        <button class="bt pequeno fantasma" id="btAvisoIconePadrao" title="Volta ao ícone do Nexo" hidden>Usar o padrão</button>
+      </div>
+    </div>
+    <input type="file" id="avisoIconeArquivo" accept="image/*" hidden>
+  </div>
+  <div class="dlg-rodape"><button class="bt primario" data-fechar>Pronto</button></div>
+</dialog>
+
+<!-- prévia do croma (seleção de campeões): aparece ao passar o mouse ou focar uma bolinha de cor -->
+<div id="cromaPrevia" class="croma-previa" aria-hidden="true" hidden></div>
+<script src="mock.js"></script><script src="mock-conversas.js"></script><script src="mock-amigos.js"></script><script src="app.js"></script><script src="runas.js"></script><script src="personalizada.js"></script><link rel="stylesheet" href="runas.css">
+<script src="janelaClient.js"></script>
+<script src="extras.js"></script>
+<script src="organizar.js"></script>
+<script src="campeoesFav.js"></script>
+<script src="build.js"></script>
+<script src="privacidade.js"></script><script src="filtroVoz.js"></script>
+<script src="sala.js"></script>
+<script src="chat.js"></script>
+<script src="conversas.js"></script>
+<script src="amigosGerenciar.js"></script>
+<script src="menuDireito.js"></script>
+<script src="passe.js"></script>
+<script src="posjogo.js"></script>
+<script src="perfil.js"></script>
+<script src="efeitos.js"></script>
+<script src="visual.js"></script>
+<script src="lateral.js"></script>
+<script src="mock-loja.js"></script><script src="loja.js"></script>
+<script src="colecao.js"></script>
+<script src="replays.js"></script>
+<script src="sons.js"></script><!-- loja -->
+</body>
+</html>

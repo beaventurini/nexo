@@ -1,0 +1,14 @@
+node_modules/
+dist/
+config.json
+.env
+.env.*
+lockfile
+*.log
+*.log.*
+*.bak
+*.tmp
+*.zip
+*.pfx
+*.pem
+*.key

@@ -1,0 +1,29 @@
+{
+  "formato": "nexo-skin",
+  "versao": 1,
+  "nome": "Pôr do Sol",
+  "autor": "Nexo",
+  "descricao": "Roxo escuro com laranja quente, como o céu no fim da tarde.",
+  "base": "escuro",
+  "cores": {
+    "fundo": "#1c1224",
+    "painel": "#261830",
+    "painel2": "#321f3d",
+    "borda": "#4a2f52",
+    "texto": "#fbeee6",
+    "suave": "#c9a9b8",
+    "destaque": "#ff8c42",
+    "destaqueTexto": "#1c1224",
+    "perigo": "#ff5d6c",
+    "aviso": "#ffc857",
+    "azul": "#7fb8ff"
+  },
+  "cantos": 12,
+  "sombra": "brilho",
+  "letra": "arredondada",
+  "degrade": { "de": "#4a2415", "para": "#1e1030", "angulo": 160 },
+  "efeitos": [
+    { "tipo": "brasas", "quantidade": 40, "velocidade": 40 },
+    { "tipo": "estrelas", "cor": "#fff3c4", "quantidade": 35, "tamanho": 40 }
+  ]
+}

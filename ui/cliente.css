@@ -1,0 +1,744 @@
+/* Nexo, segunda versão: cara parecida com a do client do LoL (cores e formas feitas aqui; nada de logo nem arquivo da Riot) */
+:root { --cl-ouro: #c8aa6e; --cl-ouro-escuro: #785a28; --cl-claro: #f0e6d2; --cl-ciano: #0ac8b9; --cl-fundo: #010a13; --cl-linha: #1e2328; --cl-titulo: 'Patua One', 'Segoe UI', system-ui, serif; --cl-texto: Poppins, 'Segoe UI', system-ui, sans-serif; --cl-topo: 84px;
+  /* escala única de espaçamento (múltiplos de 4): use só estes valores */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px; }
+/* fontes escolhidas em 24/12 (licença OFL, junto dos arquivos): Poppins nos textos, Patua One onde era negrito */
+@font-face { font-family: Poppins; src: url("poppins-regular.ttf") format("truetype"); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: Poppins; src: url("poppins-semibold.ttf") format("truetype"); font-weight: 600 900; font-display: swap; }
+/* a Patua One já é pesada: cobre todos os pesos, para o navegador não engrossar de novo */
+@font-face { font-family: 'Patua One'; src: url("patua-one.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+body.cliente { font-family: var(--cl-texto); }
+/* cores do client quando nenhuma skin ou tema próprio foi escolhido */
+body.cliente:not(.comSkin):not(.temaClaro):not([class*="tema-"]) {
+  --fundo: var(--cl-fundo); --painel: var(--cl-fundo); --painel2: color-mix(in srgb, var(--cl-claro) 5%, var(--cl-fundo)); --borda: var(--c-1e2d3d, #1e2d3d); --texto: var(--cl-claro); --suave: var(--c-a09b8c, #a09b8c);
+  --destaque: var(--cl-ciano); --destaque-texto: var(--cl-fundo); --azul: var(--c-0397ab, #0397ab); --raio: 2px;
+}
+body.cliente h1, body.cliente h2, body.cliente h3 { font-family: var(--cl-titulo); text-transform: uppercase; letter-spacing: .06em; }
+body.cliente .bt { border-radius: 2px; border-color: var(--cl-ouro-escuro); color: var(--cl-claro); background: var(--c-1e2328, #1e2328); text-transform: uppercase; font-family: var(--cl-titulo); letter-spacing: .05em; }
+body.cliente.temaClaro .bt { color: var(--texto); background: var(--painel2); }
+body.cliente .bt:hover:not(:disabled) { border-color: var(--cl-claro); box-shadow: 0 0 8px color-mix(in srgb, var(--cl-ouro) 35%, transparent); }
+body.cliente .bt.primario { background: linear-gradient(180deg, var(--c-1e2328, #1e2328), color-mix(in srgb, var(--cl-ciano) 24%, var(--cl-fundo))); border: 2px solid var(--cl-ciano); color: var(--c-cdfafa, #cdfafa); }
+body.cliente .bt.perigo { color: var(--perigo); border-color: var(--perigo); }
+
+/* ---------- barra de cima ---------- */
+body.cliente .topo { height: var(--cl-topo); box-sizing: border-box; padding: 0; gap: 8px; background: var(--cl-fundo); border-bottom: 1px solid var(--cl-ouro-escuro); color: var(--cl-claro); flex-wrap: nowrap; }
+body.cliente .topo .marca, body.cliente .topo .pilula.ok { display: none; }
+#clJogar { align-self: stretch; flex: none; width: 176px; border: 0; padding: 0; cursor: pointer; background: none; }
+/* Botão em seta: a borda é o fundo do span e o miolo fica 2px para dentro (assim a ponta não perde a borda) */
+#clJogar span { display: block; position: relative; isolation: isolate; margin: 0 0 0 20px; padding: 12px 30px 12px 14px; background: var(--cl-ciano); clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); color: var(--c-cdfafa, #cdfafa); font-size: 17px; text-transform: uppercase; letter-spacing: .14em; text-align: center; }
+#clJogar span::before { content: ''; position: absolute; inset: 2px 3px 2px 2px; z-index: -1; background: linear-gradient(90deg, var(--c-005a82, #005a82), color-mix(in srgb, var(--cl-ciano) 24%, var(--cl-fundo))); clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 50%, calc(100% - 17px) 100%, 0 100%); }
+#clJogar:hover span::before, #clJogar.ativa span::before { background: var(--c-0a6c7a, #0a6c7a); }
+#clNav { display: flex; align-self: stretch; }
+#clNav button { border: 0; border-top: 3px solid transparent; background: none; cursor: pointer; padding: 0 14px; color: var(--c-cdbe91, #cdbe91); font-size: 14px; text-transform: uppercase; letter-spacing: .08em; }
+#clNav button[hidden] { display: none; }
+#clNav button:hover, #clNav button.ativa { color: var(--cl-claro); background: linear-gradient(180deg, color-mix(in srgb, var(--cl-ouro) 18%, transparent), transparent); }
+#clNav button.ativa { border-top-color: var(--cl-ouro); }
+#clIcones { display: flex; align-self: stretch; margin-left: auto; }
+#clIcones button { width: 52px; border: 0; border-left: 1px solid var(--cl-linha); border-top: 3px solid transparent; background: none; cursor: pointer; color: var(--cl-ouro); padding: 0; }
+#clIcones button:hover, #clIcones button.ativa { color: var(--cl-claro); background: linear-gradient(180deg, color-mix(in srgb, var(--cl-ouro) 18%, transparent), transparent); }
+#clIcones button.ativa { border-top-color: var(--cl-ouro); }
+#clIcones svg, #clRodape svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+#clSaldo { display: flex; flex-direction: column; gap: 4px; min-width: 92px; font-size: 13px; font-weight: 800; }
+#clSaldo[hidden] { display: none; }
+#clSaldo span { display: flex; align-items: center; gap: 6px; }
+#clSaldo span::before { content: ''; width: 9px; height: 9px; transform: rotate(45deg); background: var(--cl-ouro); }
+#clSaldo .rp { border: 1px solid var(--cl-linha); border-radius: 12px; padding: 1px 10px; }
+#clSaldo .ea { padding: 0 11px; }
+#clSaldo .ea::before { background: var(--c-0397ab, #0397ab); }
+body.cliente .topo .menu-config .bt { width: 100%; margin-top: 4px; font-size: 12px; }
+/* seu perfil, no canto, na largura da barra de amigos */
+body.cliente .topo > .perfil { flex: none; align-self: stretch; width: var(--lateral-w, 280px); box-sizing: border-box; margin: 0; padding: 0 12px; gap: 12px; border-left: 1px solid var(--cl-ouro-escuro); }
+body.cliente .perfil .avatar { width: 58px; height: 58px; flex: none; border-radius: 50%; border: 2px solid var(--cl-ouro); }
+body.cliente .perfil .nome { font-size: 15px; }
+body.cliente .perfil .suave { font-size: 11px; }
+body.cliente .perfil-abrir { min-width: 0; text-align: left; }
+/* fora do início (fila, sala, seleção...) as seções não valem */
+body.cliente.semNav :is(#clNav, #clIcones, #clJogar) { opacity: .35; pointer-events: none; }
+@media (max-width: 1180px) { #clSaldo { display: none; } }
+@media (max-width: 1040px) { #clNav button { padding: 0 8px; font-size: 12px; } #clJogar { width: 120px; } #clJogar span { margin-left: 8px; font-size: 13px; padding: 10px 10px 10px 4px; } #clIcones button { width: 40px; } body.cliente .topo .pilula { display: none; } }
+
+/* ---------- barra social (direita) ---------- */
+body.cliente .lateral { display: flex; flex-direction: column; background: var(--cl-fundo); border-left: 1px solid var(--cl-ouro-escuro); padding: 0 8px; }
+body.cliente .lateral > * { flex: none; }
+#clGrupo { display: grid; gap: 3px; margin: 0 -8px; padding: 10px 16px; background: linear-gradient(90deg, var(--c-1f5a2c, #1f5a2c), var(--c-12301c, #12301c)); }
+#clGrupo[hidden] { display: none; }
+#clGrupo small { text-transform: uppercase; letter-spacing: .12em; color: var(--c-cdbe91, #cdbe91); font-weight: 800; }
+#clGrupo b { display: flex; gap: 5px; align-items: flex-end; min-height: 18px; }
+#clGrupo i { width: 12px; height: 16px; background: currentColor; opacity: .25; clip-path: polygon(30% 0, 70% 0, 80% 20%, 70% 45%, 100% 60%, 100% 100%, 0 100%, 0 60%, 30% 45%, 20% 20%); }
+#clGrupo i.on { opacity: 1; }
+#clGrupo span { font-size: 12px; color: var(--c-cfd8cf, #cfd8cf); }
+body.cliente .lateral .painel { background: none; border: 0; border-bottom: 1px solid var(--cl-linha); border-radius: 0; padding: 8px 2px; }
+body.cliente .lateral h3 { font-size: 12px; color: var(--cl-ouro); }
+/* voz só faz sentido com grupo ou na seleção */
+body.cliente:not(.emGrupo):not(.emSelecao) #painelVoice { display: none; }
+body.cliente #painelAmigos { display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; border: 0; }
+body.cliente #painelAmigos .painel-cab { flex: 1 1 0; min-width: 0; }
+body.cliente #painelAmigos h3 { margin: 0; white-space: nowrap; overflow: hidden; }
+/* o grupo fica no alto e o rodapé sempre por último, qualquer que seja a ordem dos quadros */
+body.cliente #clGrupo { order: -1; }
+body.cliente #clRodape { order: 20; }
+body.cliente #painelAmigos #amigosQtd { font-size: 10px; color: var(--suave); }
+body.cliente #painelAmigos .amigos { order: 3; flex-basis: 100%; margin: 6px 0 0; padding: 0; }
+body.cliente #painelAmigos > :is(#btGerenciarAmigos, #btNovaPasta) { width: 30px; min-height: 30px; padding: 0; font-size: 0; background: none; border-color: transparent; color: var(--cl-ouro); }
+body.cliente #btGerenciarAmigos::before { content: '+☺'; font-size: 14px; }
+body.cliente #btNovaPasta::before { content: '+▤'; font-size: 14px; }
+body.cliente .amigos li[data-amigo] { border-radius: 0; min-height: 48px; }
+body.cliente .amigos li:hover { background: color-mix(in srgb, var(--cl-claro) 5%, var(--cl-fundo)); }
+body.cliente .amigos li > .avatar { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1px solid var(--cl-ouro-escuro); }
+body.cliente .amigos li > .st { order: 0; width: 9px; height: 9px; margin: 22px -12px 0 0; z-index: 1; box-shadow: 0 0 0 2px var(--cl-fundo); }
+body.cliente .amigos li.amigo-off > .avatar { filter: grayscale(.8); }
+body.cliente .amigos li .nm small { color: var(--suave); }
+body.cliente .amigos li .st.online + .avatar ~ .nm small { color: #09a646; }
+body.cliente .amigos li .st.jogando + .avatar ~ .nm small { color: var(--cl-ciano); }
+body.cliente .amigos li.grupo-amigos button { text-transform: uppercase; font-weight: 800; font-size: 12px; color: var(--c-a09b8c, #a09b8c); }
+#clRodape { position: sticky; bottom: 0; margin: auto -8px 0; display: flex; border-top: 1px solid var(--cl-ouro-escuro); background: var(--cl-fundo); z-index: 3; }
+#clRodape button { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 8px 14px; cursor: pointer; color: var(--cl-ouro); font: 800 12px var(--cl-titulo); text-transform: uppercase; }
+#clRodape button:hover { color: var(--cl-claro); }
+#clRodape svg { width: 20px; height: 20px; }
+.cl-opcoes { display: grid; gap: 10px; }
+
+/* ---------- abas internas de cada seção ---------- */
+body.cliente main { padding: 0 var(--e6) var(--e6); }
+body.cliente #telaInicio > h2, body.cliente #telaInicio > .dica-inicio, body.cliente #atalhosTelas { display: none; }
+body.cliente #telaInicio .abas-filas { border-bottom: 1px solid var(--cl-linha); margin-top: 0; padding-top: 6px; }
+body.cliente .abas-filas .aba { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+body.cliente .abas-filas .aba.ativa { color: var(--cl-claro); border-bottom-color: var(--cl-ouro); }
+body.cliente[data-area] #telaInicio .abas-filas [data-aba-fila] { display: none; }
+body.cliente[data-area="jogar"] #telaInicio .abas-filas :is([data-aba-fila="jogar"], [data-aba-fila="coop"]:not([hidden]), [data-aba-fila="treino"]),
+body.cliente[data-area="perfil"] #telaInicio .abas-filas :is([data-aba-fila="perfil"], [data-aba-fila="historico"], [data-aba-fila="replays"]) { display: inline-block; }
+body.cliente:is([data-area="colecao"], [data-area="clash"], [data-area="inicio"]) #telaInicio .abas-filas { display: none; }
+body.cliente[data-area="inicio"] #telaInicio > :not(#clInicio, .aviso-riot, #convitesRecebidos, #avisoPenalidade) { display: none !important; }
+
+/* ---------- capas: LoL, Classic e TFT ---------- */
+#clInicio[hidden] { display: none; }
+.cl-capa { position: relative; height: calc(100vh - var(--cl-topo)); min-height: 420px; margin: 0 calc(-1 * var(--e6)); overflow: hidden; background: radial-gradient(ellipse at 70% 30%, color-mix(in srgb, var(--cl-ciano) 24%, var(--cl-fundo)), var(--cl-fundo) 70%); color: var(--cl-claro); }
+.cl-fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.cl-capa-texto { position: absolute; left: 240px; bottom: 90px; max-width: 46%; text-shadow: 0 2px 10px #000; }
+.cl-capa-texto p { margin: 0; color: var(--cl-ouro); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .2em; }
+.cl-capa-texto h1 { margin: 6px 0 0; font-size: 36px; }
+.cl-trilho { position: absolute; top: 0; bottom: 0; left: 0; width: 216px; margin: 0; padding: 12px 0; list-style: none; overflow: auto; background: linear-gradient(90deg, color-mix(in srgb, var(--cl-fundo) 94%, transparent), color-mix(in srgb, var(--cl-fundo) 55%, transparent)); }
+.cl-trilho button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 14px; border: 0; border-left: 3px solid transparent; background: none; cursor: pointer; color: var(--c-cdbe91, #cdbe91); text-align: left; font: 800 12px var(--cl-titulo); text-transform: uppercase; letter-spacing: .05em; }
+.cl-trilho button.on, .cl-trilho button:hover { color: var(--cl-claro); border-left-color: var(--cl-ouro); background: linear-gradient(90deg, color-mix(in srgb, var(--cl-ouro) 20%, transparent), transparent); }
+.cl-trilho small { display: block; font-weight: 400; color: var(--c-a09b8c, #a09b8c); }
+.cl-trilho .avatar { border-radius: 50%; border: 1px solid var(--cl-ouro-escuro); flex: none; }
+.cl-cartoes { position: absolute; right: 24px; bottom: 90px; display: flex; gap: 10px; }
+.cl-cartoes button { width: 150px; height: 96px; display: flex; align-items: flex-end; padding: 10px; cursor: pointer; background: linear-gradient(160deg, color-mix(in srgb, var(--cl-ciano) 24%, var(--cl-fundo)), var(--cl-fundo)); border: 1px solid var(--cl-ouro-escuro); color: var(--cl-claro); font-family: var(--cl-titulo); }
+.cl-cartoes button:hover { border-color: var(--cl-ouro); box-shadow: inset 0 0 24px color-mix(in srgb, var(--cl-ouro) 25%, transparent); }
+.cl-jogar-ouro { position: absolute; right: 24px; bottom: 24px; padding: 10px 34px; cursor: pointer; border: 2px solid var(--cl-ouro); background: var(--c-46350f, #46350f); color: var(--cl-claro); font: 800 15px var(--cl-titulo); text-transform: uppercase; letter-spacing: .12em; }
+.cl-jogar-ouro:hover { background: var(--cl-ouro-escuro); }
+/* Classic */
+.cl-capa.classic { background: radial-gradient(ellipse at 60% 20%, var(--c-1b2a4a, #1b2a4a), var(--cl-fundo) 72%); }
+.cl-barra { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 24px; }
+.cl-barra button { padding: 10px; cursor: pointer; background: linear-gradient(var(--c-1e2a44, #1e2a44), var(--c-121a2c, #121a2c)); border: 1px solid var(--c-33456b, #33456b); color: var(--cl-claro); font: 800 14px var(--cl-titulo); }
+.cl-barra button.on, .cl-barra button:hover { border-color: var(--c-5a8fd8, #5a8fd8); box-shadow: inset 0 -12px 18px rgba(90,143,216,.35); }
+.classic .cl-capa-texto { left: 40px; }
+.cl-vermelhos { position: absolute; right: 24px; bottom: 24px; display: flex; gap: 10px; }
+.cl-vermelhos button { min-width: 180px; padding: 12px 24px; cursor: pointer; border: 2px solid var(--c-c8632e, #c8632e); background: linear-gradient(#b3251a, #6e120c); color: var(--cl-claro); font: 800 22px var(--cl-titulo); }
+.cl-vermelhos small { display: block; font-size: 11px; font-weight: 600; }
+.cl-vermelhos button:hover { filter: brightness(1.15); }
+/* TFT */
+.cl-capa.tft { height: clamp(280px, 52vh, 480px); min-height: 0; background: radial-gradient(ellipse at 50% 40%, var(--c-3d2a6b, #3d2a6b), var(--cl-fundo) 75%); }
+.tft .cl-fundo { opacity: .45; object-position: center; }
+.tft .cl-capa-texto { left: 32px; bottom: 28px; }
+.cl-boneco { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -55%); height: 78%; object-fit: contain; filter: drop-shadow(0 12px 24px #000); }
+.cl-boneco[hidden] { display: none; }
+.cl-iniciar { position: absolute; right: 24px; bottom: 24px; padding: 14px 46px 14px 36px; cursor: pointer; border: 0; isolation: isolate; background: var(--cl-ciano); clip-path: polygon(8% 0, 90% 0, 100% 50%, 90% 100%, 8% 100%, 0 50%); color: var(--c-cdfafa, #cdfafa); font: 800 18px var(--cl-titulo); text-transform: uppercase; letter-spacing: .1em; }
+.cl-iniciar::before { content: ''; position: absolute; inset: 2px 3px; z-index: -1; background: linear-gradient(var(--c-0a6c7a, #0a6c7a), color-mix(in srgb, var(--cl-ciano) 24%, var(--cl-fundo))); clip-path: polygon(8% 0, 90% 0, 100% 50%, 90% 100%, 8% 100%, 0 50%); }
+.cl-iniciar:hover { filter: brightness(1.2); }
+.cl-tft-abas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; border-bottom: 1px solid var(--cl-linha); }
+.cl-tft-abas button, body.cliente .col-sub button { border: 0; border-bottom: 3px solid transparent; background: none; cursor: pointer; padding: 8px 12px; color: var(--c-a09b8c, #a09b8c); font: 800 13px var(--cl-titulo); text-transform: uppercase; letter-spacing: .08em; }
+.cl-tft-abas button.on, body.cliente .col-sub button.on { color: var(--texto); border-bottom-color: var(--cl-ouro); }
+.cl-tft-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.cl-tft-grade button { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 6px; cursor: pointer; background: color-mix(in srgb, var(--cl-claro) 5%, var(--cl-fundo)); border: 1px solid var(--c-1e2d3d, #1e2d3d); color: var(--cl-claro); font-family: var(--cl-titulo); }
+.cl-tft-grade button:hover { border-color: var(--cl-ouro); }
+.cl-tft-grade button.on { border: 2px solid var(--cl-ciano); box-shadow: 0 0 12px rgba(10,200,185,.45); }
+.cl-tft-grade .avatar { width: 96px; height: 96px; border-radius: 0; }
+.cl-tft-grade small { font-size: 11px; text-align: center; line-height: 1.25; }
+
+/* ---------- coleção ---------- */
+body.cliente .col-sub { display: flex; border-bottom: 1px solid var(--cl-linha); margin: 0 0 14px; }
+body.cliente .col-duas { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start; }
+body.cliente .col-lado { position: sticky; top: 0; display: grid; gap: 10px; }
+body.cliente .col-total { border: 1px solid var(--cl-ouro-escuro); padding: 16px 8px; text-align: center; }
+body.cliente .col-total b { display: block; font-size: 34px; color: var(--cl-claro); }
+body.cliente .col-total small { text-transform: uppercase; letter-spacing: .1em; color: var(--suave); font-weight: 800; }
+body.cliente .col-duas [data-col-lista] h3 { margin: 4px 0 12px; }
+body.cliente .col-duas [data-col-lista] .col-grade { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 16px; margin-bottom: 24px; }
+body.cliente .col-duas .col-item { padding: 0; background: none; border: 0; content-visibility: auto; contain-intrinsic-size: auto 270px; }
+body.cliente .col-duas .col-item .avatar { width: 100%; height: auto; aspect-ratio: 154 / 280; max-height: 232px; border-radius: 0; border: 1px solid var(--cl-ouro-escuro); }
+body.cliente .col-duas .col-item .avatar img { width: 100%; height: 100%; object-fit: cover; }
+body.cliente .col-duas .col-item:hover .avatar { border-color: var(--cl-claro); }
+@media (max-width: 1000px) { body.cliente .col-duas { grid-template-columns: 1fr; } body.cliente .col-lado { position: static; } }
+
+/* ---------- perfil ---------- */
+body.cliente #abaPerfil { position: relative; isolation: isolate; }
+body.cliente .col-fundo { position: absolute; z-index: -1; top: 0; left: calc(-1 * var(--e6)); width: calc(100% + 2 * var(--e6)); height: 560px; object-fit: cover; object-position: 50% 0; opacity: .75; mask-image: linear-gradient(transparent, #000 24%, #000 62%, transparent); }
+body.cliente #abaPerfil .col-topo { flex-direction: column; align-items: center; justify-content: center; width: 230px; min-height: 320px; margin: 0 0 16px; padding: 20px 10px; text-align: center; background: linear-gradient(var(--c-06304a, #06304a), var(--c-0a5a7a, #0a5a7a) 60%, var(--c-06243a, #06243a)); border: 2px solid var(--cl-ouro-escuro); border-top: 0; clip-path: polygon(0 0, 100% 0, 100% 92%, 50% 100%, 0 92%); color: var(--cl-claro); }
+body.cliente #abaPerfil .col-topo .avatar { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--cl-ouro); }
+body.cliente #abaPerfil .col-cartoes { justify-content: center; text-align: center; }
+body.cliente #abaPerfil .col-cartao { border: 0; background: rgba(1,10,19,.75); min-width: 150px; border-bottom: 2px solid var(--cl-ouro-escuro); }
+body.cliente #abaPerfil .col-cartao small { text-transform: uppercase; letter-spacing: .08em; font-weight: 800; }
+body.cliente #abaPerfil .col-cartao b { font-size: 19px; }
+
+/* ---------- jogar: modos lado a lado e o botão CONFIRMAR embaixo ---------- */
+body.cliente #listaFilas, body.cliente #listaFilas.filas { display: block; }
+body.cliente .mapas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2px; align-items: stretch; }
+body.cliente .mapa { background: linear-gradient(180deg, color-mix(in srgb, var(--cl-claro) 5%, var(--cl-fundo)), transparent); border-top: 2px solid var(--cl-ouro-escuro); border-radius: 0; padding: 14px 10px; text-align: center; }
+body.cliente .mapa:has(.fila-bt.sel) { border-top-color: var(--cl-ciano); background: linear-gradient(180deg, color-mix(in srgb, var(--cl-ciano) 24%, var(--cl-fundo)), transparent); }
+body.cliente .mapa h3 { font-size: 15px; color: var(--cl-claro); }
+body.cliente .mapa .fila-bt { background: none; border-color: transparent; text-transform: none; min-height: 44px; }
+body.cliente .mapa .fila-bt::before { content: '◇'; margin-right: 8px; color: var(--cl-ouro); }
+body.cliente .mapa .fila-bt.sel { border-color: var(--cl-ouro-escuro); background: var(--c-1e2328, #1e2328); }
+body.cliente .mapa .fila-bt.sel::before { content: '◆'; color: var(--cl-ciano); }
+body.cliente .mapa .fila-bt small { display: none; }
+body.cliente .criar-sala { text-align: center; margin-top: 16px; }
+
+/* ---------- sala: estandartes, vagas em círculo e ENCONTRAR PARTIDA ---------- */
+body.cliente #telaLobby:not([hidden]) { display: flex; flex-direction: column; min-height: calc(100vh - var(--cl-topo) - 40px); }
+body.cliente #telaLobby .linha-titulo { border-bottom: 1px solid var(--cl-linha); padding: 14px 0; }
+body.cliente #lobbyFila { font-size: 16px; margin: 0; }
+body.cliente .membros.cartoes { flex: 1; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: auto; align-content: center; align-items: center; gap: 12px; margin: 14px 0; }
+body.cliente .membros.cartoes li { flex-direction: column; justify-content: center; text-align: center; min-height: 330px; border: 0; background: none; padding: 12px 6px; }
+body.cliente .membros.cartoes li:not(.vazio):not(.rotas) { background: linear-gradient(var(--c-062238, #062238), var(--c-0a5a7a, #0a5a7a) 62%, var(--c-06243a, #06243a)); border: 2px solid var(--cl-ouro-escuro); border-top: 0; clip-path: polygon(0 0, 100% 0, 100% 93%, 50% 100%, 0 93%); color: var(--cl-claro); }
+body.cliente .membros.cartoes li.eu { grid-column: 3; grid-row: 1; }
+body.cliente .membros.cartoes li .avatar { width: 92px; height: 92px; font-size: 26px; border-radius: 50%; border: 3px solid var(--cl-ouro); }
+body.cliente .membros.cartoes li > .espaco { flex: none; font-weight: 800; }
+body.cliente .membros.cartoes li.vazio { color: var(--suave); }
+body.cliente .membros.cartoes li.vazio .espaco { font-size: 11px; }
+body.cliente .membros.cartoes li.vazio:not(:has([data-ver-amigos]))::before, body.cliente .membros.cartoes [data-ver-amigos] { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; border: 2px solid var(--cl-ouro-escuro); }
+body.cliente .membros.cartoes li.vazio:not(:has([data-ver-amigos]))::before { content: ''; }
+body.cliente .membros.cartoes [data-ver-amigos] { order: -1; font-size: 0; padding: 0; background: var(--cl-fundo); }
+body.cliente .membros.cartoes [data-ver-amigos] .mais { font-size: 28px; margin: 0; color: var(--cl-ouro); }
+body.cliente .membros.cartoes li.rotas { grid-column: 1 / -1; min-height: 0; flex-direction: row; }
+/* Botões com pontas inclinadas: a borda é o fundo do botão e o miolo (::before) fica 2px para dentro */
+body.cliente #btProcurar { align-self: center; position: relative; isolation: isolate; min-width: 260px; padding: 12px 40px; border: 0; background: var(--cl-ciano); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); }
+body.cliente #btProcurar::before { content: ''; position: absolute; inset: 2px 3px; z-index: -1; background: linear-gradient(var(--c-1e2a30, #1e2a30), color-mix(in srgb, var(--cl-ciano) 24%, var(--cl-fundo))); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); }
+body.cliente #btProcurar:disabled { background: var(--c-3c3c41, #3c3c41); color: var(--suave); }
+body.cliente #btProcurar:disabled::before { background: var(--c-1e2328, #1e2328); }
+body.cliente #lobbyDica { text-align: center; }
+@media (max-width: 900px) { body.cliente .membros.cartoes { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); } body.cliente .membros.cartoes li.eu { grid-column: auto; grid-row: auto; } }
+
+/* ---------- partida encontrada: o círculo ---------- */
+body.cliente #telaPartida .contagem { width: 190px; height: 190px; display: grid; place-items: center; border-radius: 50%; border: 6px solid var(--cl-ouro); box-shadow: 0 0 0 4px var(--cl-fundo), 0 0 40px rgba(10,200,185,.5); }
+
+/* ---------- sala com equipes e seleção ---------- */
+body.cliente .membros:not(.cartoes) li { border: 1px solid var(--cl-ouro-escuro); border-radius: 0; background: color-mix(in srgb, var(--cl-claro) 5%, var(--cl-fundo)); }
+body.cliente .equipe .avatar { border-radius: 50%; border: 2px solid var(--cl-ouro-escuro); }
+body.cliente .sel-cabeca { border-bottom: 1px solid var(--cl-ouro-escuro); }
+body.cliente .sel-titulo { text-align: left; }
+body.cliente .grade-campeoes .avatar { border-radius: 0; border: 1px solid var(--cl-ouro-escuro); }
+body.cliente #btConfirmar { min-width: 220px; }
+
+/* ---------- loja e passe: ocupam a janela, como seções ---------- */
+body.cliente #dlgLoja, body.cliente #dlgPasse { max-width: none; height: calc(100vh - var(--cl-topo)); max-height: calc(100vh - var(--cl-topo)); position: fixed; top: var(--cl-topo); left: 0; right: var(--lateral-w, 280px); width: auto; margin: 0; border: 0; border-radius: 0; box-sizing: border-box; overflow: auto; z-index: 40; }
+body.cliente .dlg { border: 1px solid var(--cl-ouro-escuro); border-radius: 0; }
+
+/* na seleção a barra é estreita: títulos sem espaçamento, para caberem */
+body.cliente.emSelecao .lateral h3 { letter-spacing: 0; font-size: 11px; }
+
+/* Patua One nos títulos, menus, botões, modos e negritos */
+body.cliente :is(h1, h2, h3, h4, b, strong, #clNav button, #clJogar span, .bt, .aba, .cl-cartoes b, .perfil .nome, .sel-titulo h2, .relogio-sel, .relogio, .contagem, #clSaldo, #clGrupo small) { font-family: var(--cl-titulo); }
+
+/* ---------- chat da sala: ancorado no canto de baixo, em qualquer aba ---------- */
+body.cliente > #painelChat.chat-doca { position: fixed; left: var(--e4); bottom: var(--e4); z-index: 45; width: min(340px, calc(100vw - var(--lateral-w, 280px) - 2 * var(--e4))); box-sizing: border-box; margin: 0; padding: var(--e3) var(--e4) var(--e4); background: var(--c-06101d, #06101d); border: 1px solid var(--cl-ouro-escuro); box-shadow: 0 8px 24px rgba(0,0,0,.6); }
+body.cliente > #painelChat.chat-doca[hidden] { display: none; }
+body.cliente > #painelChat.chat-doca .chat-lista { height: 132px; max-height: 20vh; align-content: end; margin: var(--e2) 0 var(--e3); }
+body.cliente > #painelChat.chat-doca .chat-alca { display: none; }
+body.cliente > #painelChat.chat-doca .painel-cab { cursor: default; }
+body.cliente > #painelChat.chat-doca .chat-rapido { grid-template-columns: 1fr 1fr; gap: var(--e2); margin-top: var(--e2); }
+/* A tela vai até embaixo e aparece dos lados do chat; o espaço no fim deixa rolar tudo para cima dele */
+body.cliente:has(> #painelChat.chat-doca:not([hidden])) main { padding-bottom: calc(var(--chat-h, 0px) + 2 * var(--e4)); }
+body.cliente > #painelChat.chat-doca.recolhido { padding-block: var(--e2); }
+/* ---------- espaçamento padronizado ---------- margens maiores e sempre os mesmos degraus */
+body.cliente .topo { gap: var(--e3); }
+body.cliente .topo .menu-config-caixa { margin-right: var(--e2); }
+body.cliente .lateral { padding: 0 var(--e4); gap: 0; }
+body.cliente .lateral > * { margin-bottom: 0; }
+body.cliente .lateral .painel { margin: 0; padding: var(--e4) 0; }
+body.cliente .lateral :is(.painel-cab, .linha-titulo) { margin-bottom: var(--e2); }
+body.cliente .lateral .voice-botoes { gap: var(--e2); margin-bottom: var(--e2); }
+body.cliente #clGrupo { margin: 0 calc(-1 * var(--e4)); padding: var(--e3) var(--e4); gap: var(--e1); }
+body.cliente #clRodape { margin: auto calc(-1 * var(--e4)) 0; }
+#clRodape button { padding: var(--e3) var(--e4); }
+body.cliente .amigos li[data-amigo] { padding: var(--e2) var(--e1); gap: var(--e3); }
+body.cliente #telaInicio .abas-filas { padding-top: var(--e3); margin-bottom: var(--e5); gap: var(--e2); }
+body.cliente .abas-filas .aba { padding: var(--e3) var(--e4); }
+body.cliente .col-sub { padding-top: var(--e3); margin-bottom: var(--e5); gap: var(--e2); }
+.cl-tft-abas button, body.cliente .col-sub button { padding: var(--e3) var(--e4); }
+body.cliente #telaInicio .col-sub { margin-top: 0; }
+body.cliente .col-duas { gap: var(--e6); }
+body.cliente .col-lado { gap: var(--e3); }
+body.cliente .col-total { padding: var(--e5) var(--e3); }
+body.cliente .col-duas [data-col-lista] h3 { margin: var(--e2) 0 var(--e4); }
+body.cliente .col-duas [data-col-lista] .col-grade { gap: var(--e4); margin-bottom: var(--e6); }
+.cl-tft-abas { gap: var(--e1); margin-top: var(--e4); margin-bottom: var(--e3); }
+.cl-tft-grade { gap: var(--e3); padding-top: var(--e2); }
+.cl-tft-grade button { padding: var(--e2); gap: var(--e2); }
+.cl-trilho { padding: var(--e4) 0; }
+.cl-trilho button { padding: var(--e3) var(--e4); gap: var(--e3); }
+.cl-capa-texto { left: 248px; bottom: 96px; }
+.tft .cl-capa-texto, .classic .cl-capa-texto { left: var(--e6); }
+.tft .cl-capa-texto { bottom: var(--e6); }
+.cl-cartoes { right: var(--e6); bottom: 104px; gap: var(--e3); }
+.cl-cartoes button { padding: var(--e3); }
+.cl-jogar-ouro, .cl-iniciar, .cl-vermelhos { right: var(--e6); bottom: var(--e6); }
+.cl-barra { gap: var(--e2); padding: var(--e5) var(--e6); }
+body.cliente .mapas { gap: var(--e2); }
+body.cliente .mapa { padding: var(--e4) var(--e3); }
+body.cliente .criar-sala { margin-top: var(--e5); }
+body.cliente #telaLobby .linha-titulo { padding: var(--e4) 0; gap: var(--e3); }
+body.cliente .membros.cartoes { gap: var(--e4); margin: var(--e5) 0; }
+body.cliente .membros.cartoes li { min-height: clamp(220px, 38vh, 330px); padding: var(--e4) var(--e2); gap: var(--e3); }
+body.cliente #lobbyDica { margin: var(--e3) 0 0; }
+body.cliente #abaPerfil .col-topo { margin: 0 auto var(--e5); }
+body.cliente #abaPerfil .col-cartoes { gap: var(--e4); }
+body.cliente #abaPerfil h3 { margin: var(--e6) 0 var(--e3); }
+body.cliente .dlg { padding: var(--e5); }
+body.cliente .aviso-riot { margin: var(--e5) 0 0; padding-bottom: var(--e5); }
+/* ---------- voltar ---------- */
+body.cliente #clVoltar { display: inline-block; margin: var(--e4) 0 var(--e1); padding: var(--e2) var(--e4); }
+body.cliente #clVoltar[hidden] { display: none; }
+body.cliente.comVoltar .cl-capa { height: calc(100vh - var(--cl-topo) - 64px); }
+/* sem o voltar, o texto de cima de todas as abas começa na mesma altura */
+body.cliente #clInicio > :is(.es, .vi) { padding-top: var(--e3); }
+body.cliente[data-area="clash"] #telaInicio { padding-top: var(--e2); }
+body.cliente.comVoltar .cl-capa.tft { height: clamp(280px, 48vh, 480px); }
+body.cliente #dlgLoja .dlg-cabeca, body.cliente #dlgPasse .dlg-cabeca { justify-content: flex-start; gap: var(--e4); }
+#clIcones button[hidden] { display: none; }
+
+/* ---------- Sua Loja ---------- */
+.cl-sualoja { display: grid; justify-items: center; gap: var(--e4); padding: var(--e5) 0; text-align: center; }
+.cl-ofertas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e4); }
+.cl-oferta { display: grid; justify-items: center; align-content: start; gap: var(--e2); width: 154px; padding: var(--e2); border: 1px solid var(--cl-ouro-escuro); background: color-mix(in srgb, var(--cl-claro) 5%, var(--cl-fundo)); color: var(--cl-claro); }
+.cl-oferta .avatar { width: 136px; height: 247px; border-radius: 0; }
+.cl-oferta .avatar img { width: 100%; height: 100%; object-fit: cover; }
+.cl-oferta b { font-size: 20px; color: var(--cl-ouro); font-family: var(--cl-titulo); }
+.cl-oferta.fechada { align-content: center; min-height: 340px; }
+/* Título em Patua, linha de baixo em Poppins */
+body.cliente small, body.cliente small *, body.cliente .cl-capa-texto p { font-family: var(--cl-texto) !important; font-weight: 500; }
+/* barra de cima no arranjo do client: abas junto do Jogar; ícones, saldo e perfil à direita, sem divisórias */
+body.cliente .topo > .espaco { display: none; }
+body.cliente .topo { gap: var(--e4); }
+#clNav button { padding: 0 var(--e5); font-size: 15px; letter-spacing: .1em; }
+#clIcones { gap: var(--e1); }
+#clIcones button { width: 48px; border-left: 0; }
+#clSaldo { margin: 0 var(--e2); }
+body.cliente .topo .menu-config-caixa { margin-right: var(--e4); }
+body.cliente .topo > .perfil { padding: 0 var(--e4); }
+@media (max-width: 1180px) { #clNav button { padding: 0 var(--e3); font-size: 13px; } #clIcones button { width: 42px; } body.cliente .topo { gap: var(--e2); } }
+/* sala: os estandartes encolhem com a janela para o Procurar partida ficar à vista */
+body.cliente .membros.cartoes li { min-height: clamp(150px, calc(100vh - 500px), 330px); }
+body.cliente .membros.cartoes { margin: var(--e3) 0; }
+body.cliente #telaLobby:not([hidden]) { min-height: 100%; }
+body.cliente #btProcurar { flex: none; }
+body.cliente .membros.cartoes li:not(.vazio):not(.rotas) .bt { width: 100%; padding-inline: var(--e1); font-size: 11px; }
+body.cliente .membros.cartoes li:not(.vazio):not(.rotas) div:has(> .bt) { flex-direction: column; width: 100%; }
+
+/* ícones na ordem do LoL, com os traços separando os grupos: passe | clash | coleção espólios | sua loja loja | */
+#clIcones { gap: 0; }
+#clIcones button { position: relative; width: 54px; }
+#clIcones button:is([data-cl="passe"], [data-cl="clash"], [data-cl="espolios"], [data-cl="loja"])::after { content: ''; position: absolute; right: 0; top: 24%; bottom: 24%; width: 1px; background: linear-gradient(transparent, var(--cl-ouro-escuro), transparent); }
+#clIcones svg { fill: color-mix(in srgb, var(--cl-ouro) 22%, transparent); }
+#clRodape { align-items: center; justify-content: space-between; }
+#clRodape .menu-config-caixa { margin-right: var(--e3); }
+body.cliente #clRodape .menu-config { top: auto; bottom: calc(100% + var(--e2)); right: 0; }
+body.cliente #perfil .avatar { cursor: pointer; }
+/* estandartes da sala: as cinco vagas com o mesmo desenho e a mesma altura, com haste em cima e ponta embaixo */
+body.cliente .membros.cartoes li:not(.rotas) { position: relative; isolation: isolate; align-self: center; height: clamp(230px, calc(100vh - 430px), 350px); min-height: 0; justify-content: flex-start; padding: var(--e5) var(--e2) var(--e6); border: 0; background: linear-gradient(var(--c-e0c486, #e0c486), var(--cl-ouro-escuro) 40%, var(--c-463714, #463714)); clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%); }
+body.cliente .membros.cartoes li:not(.rotas)::after { content: ''; position: absolute; z-index: -1; inset: 7px 2px 3px; background: radial-gradient(ellipse at 50% 22%, var(--c-11607e, #11607e), var(--c-08324a, #08324a) 45%, var(--c-041524, #041524) 85%); clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%); }
+body.cliente .membros.cartoes li.vazio { justify-content: center; background: var(--c-2b3440, #2b3440); }
+body.cliente .membros.cartoes li.vazio::after { background: linear-gradient(var(--c-0a121e, #0a121e), var(--c-040b14, #040b14)); }
+body.cliente .membros.cartoes li.eu { background: linear-gradient(var(--c-fff0c2, #fff0c2), var(--cl-ouro) 40%, var(--cl-ouro-escuro)); }
+
+/* funções do Nexo, fixas no pé da barra de amigos */
+#clRodape { flex-wrap: wrap; }
+#clFixos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e2); width: 100%; padding: var(--e3) var(--e4) var(--e2); border-bottom: 1px solid var(--cl-linha); box-sizing: border-box; }
+#clFixos label { grid-column: 1 / -1; margin: 0; font-size: 12px; }
+#clFixos .bt { margin: 0; padding: var(--e2) var(--e1); font-size: 11px; }
+/* três cartões no início sem cobrir o seu nome */
+.cl-cartoes button { width: clamp(96px, 10vw, 140px); height: 84px; }
+.cl-capa-texto h1 { max-width: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: clamp(22px, 2.6vw, 34px); }
+/* janela estreita: os cartões sobem para o alto, em vez de sumir ou cobrir o nome */
+@media (max-width: 1250px) { .cl-capa .cl-cartoes { top: var(--e4); bottom: auto; left: 248px; right: var(--e4); flex-wrap: wrap; justify-content: flex-end; } .cl-capa .cl-cartoes button { width: 112px; height: 64px; } .cl-capa .cl-capa-texto { max-width: calc(100% - 270px); } }
+#clFixos .bt { letter-spacing: 0; font-size: 10px; white-space: normal; line-height: 1.25; }
+
+#clSozinho { display: grid; gap: var(--e2); margin-bottom: var(--e4); padding-bottom: var(--e4); border-bottom: 1px solid var(--cl-linha); }
+#clSozinho h3, #clSozinho p { margin: 0; }
+#clSozinho .forte { font-family: var(--cl-titulo); color: var(--cl-ouro); }
+
+/* janela pequena: o chat aberto fica baixo e largo, para sobrar tela */
+@media (max-height: 860px), (max-width: 1250px) {
+  body.cliente > #painelChat.chat-doca { width: min(460px, calc(100vw - var(--lateral-w, 280px) - 2 * var(--e4))); padding: var(--e2) var(--e3); }
+  body.cliente > #painelChat.chat-doca .chat-lista { height: clamp(44px, 9vh, 90px); margin: var(--e1) 0; }
+  body.cliente > #painelChat.chat-doca .chat-rapido { grid-template-columns: repeat(4, 1fr); gap: var(--e1); margin-top: var(--e1); }
+  body.cliente > #painelChat.chat-doca .chat-rapido .bt { padding: var(--e1); font-size: 10px; }
+}
+/* pé da barra: compacto, para a lista de amigos ter espaço */
+#clFixos { gap: var(--e1); padding-block: var(--e2); }
+#clFixos .bt { width: 100%; min-height: 28px; }
+#clFixos [hidden] { display: none; }
+
+/* fechar e abrir a janela do LoL, em cima */
+#clJanela { display: grid; gap: var(--e1); flex: none; margin-left: auto; padding: 0 var(--e2); }
+body.cliente #clJanela .bt { min-height: 26px; padding: 2px var(--e2); font-size: 10px; line-height: 1.15; max-width: 160px; }
+@media (max-width: 1250px) {
+  body.cliente .topo { gap: var(--e1); }
+  body.cliente #clJogar { width: 118px; }
+  body.cliente #clJogar span { margin-left: var(--e1); font-size: 13px; padding-inline: var(--e2) var(--e1); }
+  body.cliente #clNav button { padding: 0 7px; font-size: 12px; }
+  body.cliente #clIcones button { width: 44px; }
+  body.cliente #clJanela { padding: 0 var(--e1); }
+  body.cliente #clJanela .bt { width: 108px; white-space: normal; }
+}
+
+/* janela do app: tamanho e sem moldura */
+#clForma { display: grid; gap: var(--e2); margin-bottom: var(--e4); }
+#clForma h3 { margin: 0; }
+#clMoldura { position: fixed; top: 0; right: 0; display: none; z-index: 40; }
+#clMoldura button { width: 26px; height: 18px; border: 0; padding: 0; cursor: pointer; background: transparent; color: var(--c-a09b8c, #a09b8c); font-size: 11px; }
+#clMoldura button:hover { background: var(--c-3c3c41, #3c3c41); color: var(--cl-claro); }
+body.semMoldura #clMoldura { display: flex; }
+/* o menor tamanho (1024x576): tudo mais junto */
+@media (max-width: 1050px), (max-height: 600px) {
+  .cl-capa .cl-capa-texto { bottom: 72px; }
+  .cl-capa .cl-cartoes button { height: 52px; }
+  #clFixos label { min-height: 0; font-size: 11px; }
+  #clFixos .bt { min-height: 22px; font-size: 10px; }
+  #clFixos { gap: 2px; padding-block: var(--e1); }
+}
+
+#clCanto { position: fixed; right: 0; bottom: 0; width: 16px; height: 16px; display: none; cursor: nwse-resize; z-index: 40; background: linear-gradient(135deg, transparent 50%, var(--cl-ouro-escuro) 50%); touch-action: none; }
+body.semMoldura #clCanto { display: block; }
+
+/* em cima, um botão só: fechar quando a janela do LoL está aberta, abrir quando está fechada */
+body.cliente #clJanela #btFecharUx[data-janela="fechada"],
+body.cliente #clJanela #btFecharUx[data-janela="aberta"] + #btAbrirUx { display: none; }
+#clOpcoes .cl-opcoes { display: grid; gap: var(--e2); }
+#clOpcoes .cl-opcoes h3 { margin: var(--e2) 0 0; }
+
+/* barra de cima: ícones com o mesmo respiro em qualquer tamanho; o que cede é o saldo e o texto dos botões */
+body.cliente #clIcones { flex: 0 1 auto; min-width: 0; margin-left: var(--e3); }
+body.cliente #clIcones button { width: clamp(40px, 4vw, 54px); }
+body.cliente #clIcones svg { width: 24px; height: 24px; }
+body.cliente #clJanela .bt { width: 116px; white-space: normal; }
+body.cliente .topo > .perfil { min-width: 0; overflow: hidden; }
+@media (max-width: 1420px) {
+  body.cliente #clSaldo { display: none; }
+  body.cliente #clJogar { width: 132px; }
+  body.cliente #clNav button { padding: 0 var(--e3); font-size: 13px; }
+  body.cliente .topo { gap: var(--e2); }
+}
+@media (max-width: 1100px) {
+  body.cliente #clJogar { width: 112px; }
+  body.cliente #clNav button { padding: 0 6px; font-size: 12px; }
+  body.cliente #clIcones { margin-left: var(--e1); }
+  body.cliente #clJanela .bt { width: 100px; }
+}
+/* chat aberto no canto: o Procurar partida vai para a direita, para não ficar atrás dele */
+@media (max-width: 1500px) { body.cliente:has(> #painelChat.chat-doca:not([hidden], .recolhido)) #btProcurar { align-self: flex-end; margin-right: var(--e6); } }
+
+/* os atalhos ficam no meio do espaço livre da barra de cima */
+body.cliente #clIcones { margin-inline: auto; }
+#clFechos { display: grid; gap: var(--e2); }
+body.cliente #clJanela { margin-left: 0; }
+
+/* a barra de cima fica sempre lá (fora da partida): presa no alto, e Loja e Passe começam onde ela termina */
+body.cliente .topo { position: sticky; top: 0; z-index: 41; flex: none; }
+body.cliente #dlgLoja, body.cliente #dlgPasse { top: var(--topo-fim, var(--cl-topo)); height: calc(100vh - var(--topo-fim, var(--cl-topo))); max-height: calc(100vh - var(--topo-fim, var(--cl-topo))); }
+/* TFT: o bonequinho fica acima do título, nunca em cima dele */
+.cl-capa.tft .cl-boneco { top: var(--e4); transform: translateX(-50%); height: calc(100% - 132px); max-width: 60%; }
+/* o "+" desenhado, para ficar exatamente no meio do círculo */
+body.cliente .membros.cartoes [data-ver-amigos] { display: flex; align-items: center; justify-content: center; }
+body.cliente .membros.cartoes [data-ver-amigos] .mais { width: 24px; height: 24px; margin: 0; font-size: 0; background: linear-gradient(var(--cl-ouro), var(--cl-ouro)) center / 100% 3px no-repeat, linear-gradient(var(--cl-ouro), var(--cl-ouro)) center / 3px 100% no-repeat; }
+/* como no LoL: você no meio e os outros lugares colados dos dois lados */
+@media (min-width: 901px) {
+  body.cliente .membros.cartoes li:not(.rotas) { grid-row: 1; }
+  body.cliente .membros.cartoes li:nth-child(1 of :not(.eu, .rotas)) { grid-column: 2; }
+  body.cliente .membros.cartoes li:nth-child(2 of :not(.eu, .rotas)) { grid-column: 4; }
+  body.cliente .membros.cartoes li:nth-child(3 of :not(.eu, .rotas)) { grid-column: 1; }
+  body.cliente .membros.cartoes li:nth-child(4 of :not(.eu, .rotas)) { grid-column: 5; }
+}
+body.cliente .membros.cartoes { max-width: 980px; width: 100%; margin-inline: auto; align-self: center; }
+/* o que está dentro de um quadrado fica no meio dele */
+body.cliente .bt:not([hidden]) { text-align: center; justify-content: center; }
+body.cliente .cl-cartoes button { align-items: center; justify-content: center; text-align: center; }
+body.cliente #clFixos .bt { display: flex; align-items: center; padding-inline: var(--e1); }
+body.cliente #clGrupo { justify-items: center; text-align: center; }
+body.cliente .loja-item { align-items: center; text-align: center; }
+body.cliente .col-item, body.cliente .cl-oferta, body.cliente .cl-tft-grade button { justify-items: center; text-align: center; }
+
+#clCoresProntas { display: flex; flex-wrap: wrap; gap: var(--e2); margin-bottom: var(--e2); }
+#clCoresProntas .bt { display: flex; align-items: center; gap: var(--e2); }
+#clCoresProntas i { width: 14px; height: 14px; border-radius: 50%; }
+
+/* na barra de amigos o botão é curto, para o nome aparecer */
+body.cliente #painelAmigos li .bt { padding-inline: var(--e2); font-size: 10px; letter-spacing: 0; flex: none; }
+/* com cores escolhidas, as bandeiras da sala acompanham o destaque */
+body.cliente.coresMinhas .membros.cartoes li:not(.vazio, .rotas)::after { background: radial-gradient(ellipse at 50% 22%, color-mix(in srgb, var(--cl-ciano) 45%, var(--cl-fundo)), color-mix(in srgb, var(--cl-ciano) 20%, var(--cl-fundo)) 45%, var(--cl-fundo) 85%); }
+/* a bolinha de status fica em cima do canto do ícone, como no LoL */
+body.cliente .amigos li[data-amigo] { position: relative; }
+body.cliente .amigos li[data-amigo] > .st { position: absolute; left: calc(var(--e1) + 24px); top: calc(50% + 7px); margin: 0; width: 10px; height: 10px; border-radius: 50%; }
+/* linha apertada (Convidar + mensagem nova): botões curtos, o nome não some */
+body.cliente .amigos li[data-amigo] { gap: var(--e2); }
+body.cliente .amigos li[data-amigo] .nm { min-width: 48px; }
+body.cliente .amigos li[data-amigo] .bt-mini { padding-inline: 6px; font-size: 11px; min-width: 0; }
+
+/* com cores escolhidas (ou tema/skin), tudo sai delas */
+body.cliente.coresMinhas {
+  --c-1e2d3d: color-mix(in srgb, var(--cl-ciano) 42%, var(--cl-fundo));
+  --c-a09b8c: color-mix(in srgb, var(--cl-claro) 59%, var(--cl-fundo));
+  --c-0397ab: color-mix(in srgb, var(--cl-ciano) 81%, var(--cl-fundo));
+  --c-1e2328: color-mix(in srgb, var(--cl-claro) 14%, var(--cl-fundo));
+  --c-cdfafa: var(--cl-claro);
+  --c-005a82: color-mix(in srgb, var(--cl-ciano) 61%, var(--cl-fundo));
+  --c-0a6c7a: color-mix(in srgb, var(--cl-ciano) 62%, var(--cl-fundo));
+  --c-cdbe91: color-mix(in srgb, var(--cl-ouro) 100%, var(--cl-fundo));
+  --c-1f5a2c: color-mix(in srgb, var(--cl-ciano) 56%, var(--cl-fundo));
+  --c-12301c: color-mix(in srgb, var(--cl-ciano) 31%, var(--cl-fundo));
+  --c-cfd8cf: var(--cl-claro);
+  --c-46350f: color-mix(in srgb, var(--cl-ouro) 28%, var(--cl-fundo));
+  --c-1b2a4a: color-mix(in srgb, var(--cl-ciano) 47%, var(--cl-fundo));
+  --c-1e2a44: color-mix(in srgb, var(--cl-ciano) 46%, var(--cl-fundo));
+  --c-121a2c: color-mix(in srgb, var(--cl-ciano) 29%, var(--cl-fundo));
+  --c-33456b: color-mix(in srgb, var(--cl-ciano) 74%, var(--cl-fundo));
+  --c-5a8fd8: color-mix(in srgb, var(--cl-ciano) 100%, var(--cl-fundo));
+  --c-c8632e: color-mix(in srgb, var(--cl-ciano) 100%, var(--cl-fundo));
+  --c-3d2a6b: color-mix(in srgb, var(--cl-ciano) 70%, var(--cl-fundo));
+  --c-06304a: color-mix(in srgb, var(--cl-ciano) 37%, var(--cl-fundo));
+  --c-0a5a7a: color-mix(in srgb, var(--cl-ciano) 62%, var(--cl-fundo));
+  --c-06243a: color-mix(in srgb, var(--cl-ciano) 30%, var(--cl-fundo));
+  --c-062238: color-mix(in srgb, var(--cl-ciano) 29%, var(--cl-fundo));
+  --c-1e2a30: color-mix(in srgb, var(--cl-ciano) 36%, var(--cl-fundo));
+  --c-3c3c41: color-mix(in srgb, var(--cl-claro) 25%, var(--cl-fundo));
+  --c-06101d: color-mix(in srgb, var(--cl-ciano) 16%, var(--cl-fundo));
+  --c-e0c486: color-mix(in srgb, var(--cl-ouro) 100%, var(--cl-fundo));
+  --c-463714: color-mix(in srgb, var(--cl-ouro) 29%, var(--cl-fundo));
+  --c-11607e: color-mix(in srgb, var(--cl-ciano) 67%, var(--cl-fundo));
+  --c-08324a: color-mix(in srgb, var(--cl-ciano) 38%, var(--cl-fundo));
+  --c-041524: color-mix(in srgb, var(--cl-ciano) 19%, var(--cl-fundo));
+  --c-2b3440: color-mix(in srgb, var(--cl-claro) 21%, var(--cl-fundo));
+  --c-0a121e: color-mix(in srgb, var(--cl-ciano) 19%, var(--cl-fundo));
+  --c-040b14: color-mix(in srgb, var(--cl-ciano) 11%, var(--cl-fundo));
+  --c-fff0c2: var(--cl-claro);
+  --c-0a323c: color-mix(in srgb, var(--cl-ciano) 33%, var(--cl-fundo));
+  --c-010a13: color-mix(in srgb, var(--cl-ciano) 9%, var(--cl-fundo));
+  --c-e8a23a: color-mix(in srgb, var(--cl-ouro) 95%, var(--cl-fundo));
+  --c-2fc9c0: color-mix(in srgb, var(--cl-ciano) 100%, var(--cl-fundo));
+  --c-7fb3d5: color-mix(in srgb, var(--cl-ciano) 100%, var(--cl-fundo));
+}
+/* o verde de online não muda com a cor escolhida */
+body.cliente.coresMinhas .amigos li[data-amigo] > .st.online { background: #09a646; }
+body.cliente .amigos li[data-amigo] .nm { min-width: 40px; }
+body.cliente #painelAmigos li .bt { padding-inline: 6px; }
+
+/* minimizar e fechar sem moldura: no canto, por cima de tudo, como no LoL */
+#clMoldura { z-index: 100; gap: 2px; }
+body.cliente #clMoldura button { width: 30px; height: 24px; font-size: 14px; color: var(--cl-claro); }
+body.semMoldura.cliente .topo #perfil { padding-top: 22px; }
+#clSair { width: min(440px, 92vw); text-align: center; }
+#clSair h2 { margin: var(--e2) 0 var(--e4); text-transform: uppercase; }
+#clSair p { margin: 0 auto var(--e5); max-width: 34ch; }
+#clSair div { display: flex; justify-content: center; gap: var(--e3); }
+#clSair .cl-sair-x { position: absolute; top: var(--e2); right: var(--e2); background: none; border: 0; color: var(--cl-ouro); cursor: pointer; font-size: 14px; }
+body.cliente #clMoldura button { height: 20px; }
+body.semMoldura.cliente .topo #perfil { padding-top: 16px; }
+
+/* barra de amigos alinhada: cabeçalho numa linha só, colunas fixas para "..." e Convidar/conversa */
+body.cliente #painelAmigos { border: 0 !important; box-shadow: none !important; outline: 0; padding-inline: 0; margin-inline: 0; align-content: flex-start; row-gap: 0; }
+body.cliente #painelAmigos .amigos { border: 0; margin-top: var(--e2); }
+body.cliente .lateral #painelAmigos .painel-cab { margin: 0; height: 28px; align-items: center; }
+body.cliente #painelAmigos > :is(#btGerenciarAmigos, #btNovaPasta) { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; min-height: 28px; margin: 0; align-self: center; }
+body.cliente .amigos li[data-amigo] { display: flex; align-items: center; min-height: 52px; gap: 6px; padding: 6px 4px; }
+body.cliente .amigos li[data-amigo] > .st { left: 28px; top: calc(50% + 7px); }
+body.cliente .amigos li[data-amigo] > .nm { flex: 1 1 0; min-width: 0; margin-left: 2px; line-height: 1.35; }
+body.cliente .amigos li[data-amigo] > .amigo-mais { flex: none; width: 22px; height: 24px; margin: 0; padding: 0; }
+body.cliente .amigos li[data-amigo] > :is(.bt-mini, .amigo-chat) { flex: none; width: 60px; height: 26px; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; }
+body.cliente .amigos li[data-amigo]:has(.bt-mini) > .amigo-chat:not(.tem) { display: none; }
+body.cliente .amigos li[data-amigo]:has(.bt-mini) > .amigo-chat.tem { width: 22px; }
+body.cliente .amigos li.grupo-amigos { min-height: 32px; margin-top: var(--e2); padding: 0 4px; }/* mensagem nova: o número vai no canto do ícone, para as colunas não saírem do lugar */
+body.cliente .amigos li[data-amigo]:has(.bt-mini) > .amigo-chat.tem { position: absolute; left: 26px; top: 4px; width: auto; min-width: 18px; height: 18px; padding: 0 4px; z-index: 2; opacity: 1; }
+/* aviso de não lidas do cabeçalho: linha própria, sem ficar cortado */
+body.cliente .lateral #painelAmigos .painel-cab { flex-wrap: wrap; height: auto; min-height: 28px; row-gap: 4px; }
+body.cliente #painelAmigos .painel-cab #btNaoLidas:not([hidden]) { order: 9; flex: 0 0 100%; justify-content: flex-start; text-align: left; padding: 0; }/* o aviso fica dentro do título: ganha a sua própria linha */
+body.cliente #painelAmigos h3 { overflow: visible; }
+body.cliente #painelAmigos h3 #btNaoLidas:not([hidden]) { display: block; margin: 4px 0 0; }
+
+/* botão da versão leve ao lado do fechar janela */
+body.cliente #clJanela { display: flex; gap: var(--e2); align-items: center; }
+/* fechar/abrir a janela do LoL numa linha só */
+body.cliente #clJanela .bt { white-space: nowrap; max-width: none; width: auto; font-size: 10px; padding-inline: var(--e2); }
+
+/* perfil como no client: abas na ordem, bandeira à esquerda, arte atrás e os destaques embaixo */
+body.cliente[data-area="perfil"] #telaInicio [data-aba-fila="perfil"] { order: 1; }
+body.cliente[data-area="perfil"] #telaInicio [data-aba-fila="historico"] { order: 2; }
+body.cliente[data-area="perfil"] #telaInicio [data-aba-fila="replays"] { order: 3; }
+body.cliente[data-area="perfil"] #telaInicio .abas-filas { display: flex; gap: var(--e4); }
+body.cliente #abaPerfil:not([hidden]) { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: var(--e5); align-content: start; }
+body.cliente #abaPerfil > p { grid-column: 1 / -1; }
+body.cliente #abaPerfil .col-topo { grid-column: 1; grid-row: 1; width: 220px; min-height: 440px; margin: 0; justify-content: flex-start; padding-top: var(--e6); }
+body.cliente #abaPerfil .col-topo .avatar { width: 128px; height: 128px; box-shadow: 0 0 0 6px var(--cl-fundo), 0 0 0 8px var(--cl-ouro-escuro); margin-bottom: var(--e4); }
+body.cliente #abaPerfil .col-cartoes { grid-column: 2; grid-row: 1; align-self: end; display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: flex-end; margin: 0; padding-bottom: var(--e5); }
+body.cliente #abaPerfil .col-cartao { display: flex; flex-direction: column; align-items: center; min-width: 120px; background: none; border: 0; text-transform: uppercase; text-shadow: 0 1px 2px #000, 0 0 8px #000; }
+body.cliente #abaPerfil .col-cartao[data-selo="solo"] { order: 1; }
+body.cliente #abaPerfil .col-cartao[data-selo="honra"] { order: 2; }
+body.cliente #abaPerfil .col-cartao[data-selo="maestria"] { order: 3; }
+body.cliente #abaPerfil .col-cartao[data-selo="flex"] { order: 4; }
+body.cliente #abaPerfil .col-cartao > :is(.col-selo, .col-campeao) { order: 9; margin-top: var(--e3); width: 76px; height: 76px; flex: none; }
+body.cliente #abaPerfil .col-cartao > .col-campeao { border-radius: 50%; border: 3px solid var(--cl-ouro); }
+body.cliente #abaPerfil .col-selo { --cor: #6b6f76; background: linear-gradient(160deg, color-mix(in srgb, var(--cor) 55%, white), var(--cor) 55%, color-mix(in srgb, var(--cor) 45%, black)); clip-path: polygon(50% 100%, 18% 68%, 0 12%, 30% 32%, 50% 0, 70% 32%, 100% 12%, 82% 68%); }
+body.cliente #abaPerfil .col-selo.honra { --cor: #8a4fc4; clip-path: polygon(50% 0, 100% 35%, 78% 100%, 50% 72%, 22% 100%, 0 35%); }
+body.cliente #abaPerfil .col-selo[data-elo="IRON"] { --cor: #6b5f57; }
+body.cliente #abaPerfil .col-selo[data-elo="BRONZE"] { --cor: #9a5b3c; }
+body.cliente #abaPerfil .col-selo[data-elo="SILVER"] { --cor: #8d9aa6; }
+body.cliente #abaPerfil .col-selo[data-elo="GOLD"] { --cor: #c89b3c; }
+body.cliente #abaPerfil .col-selo[data-elo="PLATINUM"] { --cor: #2a9d9a; }
+body.cliente #abaPerfil .col-selo[data-elo="EMERALD"] { --cor: #1e9e5a; }
+body.cliente #abaPerfil .col-selo[data-elo="DIAMOND"] { --cor: #4f7fe0; }
+body.cliente #abaPerfil .col-selo[data-elo="MASTER"] { --cor: #a04fc4; }
+body.cliente #abaPerfil .col-selo[data-elo="GRANDMASTER"] { --cor: #c43c3c; }
+body.cliente #abaPerfil .col-selo[data-elo="CHALLENGER"] { --cor: #3fb6e8; }
+body.cliente #abaPerfil > :is(h3, .col-linhas) { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  body.cliente #abaPerfil:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  body.cliente #abaPerfil .col-topo { justify-self: center; min-height: 0; padding-bottom: var(--e6); }
+  body.cliente #abaPerfil .col-cartoes { grid-column: 1; grid-row: auto; }
+}
+@media (min-width: 901px) { body.cliente #abaPerfil .col-topo { min-height: min(440px, calc(100vh - 290px)); } }
+
+/* ---------- ajustes de alinhamento (24/12) ---------- */
+/* seleção e pós-jogo: o título não encosta na barra de cima */
+body.cliente:is(.emSelecao, .emPosJogo) main { padding-top: var(--e4); }
+/* barra lateral estreita: um botão por linha, para o nome caber inteiro */
+body.cliente:is(.emSelecao, .emPosJogo) #clFixos { grid-template-columns: minmax(0, 1fr); padding-inline: var(--e2); }
+/* o "⋯" do amigo é um ícone, não uma caixa cinza */
+body.cliente .amigos li[data-amigo] > .amigo-mais { border: 0; background: none; color: var(--suave); display: flex; align-items: center; justify-content: center; }
+body.cliente .amigos li[data-amigo] > .amigo-mais:hover { color: var(--cl-ouro); }
+/* Clash e Espólios: respiro entre o título, o texto e os botões */
+body.cliente #abaClash:not([hidden]) { display: flow-root; max-width: 900px; margin: var(--e4) auto 0; }
+body.cliente #abaClash > * { margin-block: 0 var(--e4); }
+/* mesma barra de rolagem em todo lugar */
+body.cliente, body.cliente * { scrollbar-width: thin; scrollbar-color: var(--cl-ouro-escuro) transparent; }
+/* contador de mensagens do amigo: redondo, na coluna do balão */
+body.cliente .amigos li[data-amigo]:not(:has(.bt-mini)) > .amigo-chat.tem { width: 24px; height: 24px; margin-inline: 18px; border-radius: 50%; }
+body.cliente #clFixos .bt { border: 1px solid var(--cl-linha); }
+body.cliente #clFixos .bt:hover { border-color: var(--cl-ouro); }
+body.cliente.emSelecao #painelChat #chatStatus { display: none; }
+/* na tela inicial só sobra o aviso da Riot embaixo: rola, mas sem a barra */
+body.cliente[data-area="inicio"] main { scrollbar-width: none; }
+body.cliente #clRodape #painelVoice .bt { border: 1px solid var(--cl-ouro-escuro); }
+/* chat minimizado: só o título, para não cobrir o Procurar partida */
+body.cliente > #painelChat.chat-doca.recolhido { width: 220px; }
+body.cliente > #painelChat.chat-doca.recolhido #chatStatus { display: none; }
+
+body.cliente #abaColecao .col-sub { flex-wrap: wrap; gap: 0; }
+body.cliente #abaColecao .col-sub button { padding: 8px 7px; font-size: 12px; letter-spacing: 0; }
+
+/* barra de amigos: busca, ordem e cartão; sala: sugeridos e ordem das posições (social.js) */
+.so-barra { display: contents; }
+.so-barra .busca { order: 2; flex: 1 0 100%; min-width: 0; box-sizing: border-box; padding: 4px 8px; margin-top: 6px; }
+.so-barra .busca[hidden] { display: none; }
+.so-lupa, .so-menu summary { width: 24px; height: 30px; padding: 0; display: grid; place-items: center; list-style: none; border: 0; background: none; color: var(--cl-ouro); font-size: 18px; cursor: pointer; }
+body.cliente #painelAmigos { position: relative; }
+.so-menu summary::-webkit-details-marker { display: none; }
+.so-lupa:hover, .so-menu summary:hover { color: var(--cl-claro); }
+.so-menu > div { position: absolute; left: 0; right: 0; top: 44px; z-index: 20; box-sizing: border-box; padding: var(--e3); background: var(--cl-fundo); border: 1px solid var(--cl-ouro-escuro); }
+.so-menu hr { border: 0; border-top: 1px solid var(--cl-linha); }
+.so-cartao { display: flex; gap: 12px; width: 270px; }
+.so-cartao .avatar { width: 56px; height: 56px; flex: none; border-radius: 50%; }
+.so-cartao > div { display: grid; gap: 3px; min-width: 0; align-content: start; } .so-cartao small, .so-cartao q { color: var(--suave); overflow-wrap: anywhere; }
+#soSala { display: flex; flex-direction: column; align-items: center; gap: var(--e3); }
+.so-ordem { list-style: none; margin: var(--e3) 0; padding: 0; }
+.so-ordem li { display: flex; align-items: center; gap: var(--e3); padding: var(--e2); border: 1px solid var(--cl-linha); margin-bottom: var(--e1); cursor: grab; }
+.so-ordem li span { flex: 1; } .so-ordem li b { color: var(--cl-ouro); }
+.so-ordem button { border: 0; background: none; color: var(--suave); cursor: pointer; } .so-ordem button:disabled { opacity: .3; }
+
+/* identidade Nexo: fundos e bordas escuros puxam para o roxo; o verde-limão fica só no destaque */
+body.cliente.coresMinhas.tema-nexo {
+  --c-1e2d3d: color-mix(in srgb, #b100ed 29%, var(--cl-fundo));
+  --c-005a82: color-mix(in srgb, #b100ed 43%, var(--cl-fundo));
+  --c-0a6c7a: color-mix(in srgb, #b100ed 43%, var(--cl-fundo));
+  --c-1f5a2c: color-mix(in srgb, #b100ed 39%, var(--cl-fundo));
+  --c-12301c: color-mix(in srgb, #b100ed 22%, var(--cl-fundo));
+  --c-1b2a4a: color-mix(in srgb, #b100ed 33%, var(--cl-fundo));
+  --c-1e2a44: color-mix(in srgb, #b100ed 32%, var(--cl-fundo));
+  --c-121a2c: color-mix(in srgb, #b100ed 20%, var(--cl-fundo));
+  --c-06304a: color-mix(in srgb, #b100ed 26%, var(--cl-fundo));
+  --c-0a5a7a: color-mix(in srgb, #b100ed 43%, var(--cl-fundo));
+  --c-06243a: color-mix(in srgb, #b100ed 21%, var(--cl-fundo));
+  --c-062238: color-mix(in srgb, #b100ed 20%, var(--cl-fundo));
+  --c-1e2a30: color-mix(in srgb, #b100ed 25%, var(--cl-fundo));
+  --c-06101d: color-mix(in srgb, #b100ed 11%, var(--cl-fundo));
+  --c-08324a: color-mix(in srgb, #b100ed 27%, var(--cl-fundo));
+  --c-041524: color-mix(in srgb, #b100ed 13%, var(--cl-fundo));
+  --c-0a121e: color-mix(in srgb, #b100ed 13%, var(--cl-fundo));
+  --c-040b14: color-mix(in srgb, #b100ed 8%, var(--cl-fundo));
+  --c-0a323c: color-mix(in srgb, #b100ed 23%, var(--cl-fundo));
+  --c-010a13: color-mix(in srgb, #b100ed 6%, var(--cl-fundo));
+}
+
+/* runas e build agora é a Nexora: o tubarão no botão e no título da janelinha */
+#btBuild::before, #buildTitulo::before { content: ''; display: inline-block; width: 18px; height: 18px; margin-right: 6px; vertical-align: -4px; background: url(icone-blite.png) center / contain no-repeat; }
+
+.com-tubarao::before { content: ''; display: inline-block; width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; background: url(icone-blite.png) center / contain no-repeat; }
+
+/* sala personalizada como no client: duas equipes, linhas finas, bots com campeão, rota e dificuldade */
+#lobbyFila .sala-resumo { display: block; font: 400 12px var(--fonte, Poppins, sans-serif); color: var(--suave); text-transform: none; letter-spacing: 0; }
+.membros.sala-personalizada { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e3); }
+.membros.sala-personalizada > li.sala-larga { grid-column: 1 / -1; }
+.sala-personalizada .grupo-equipe .membros { display: block; }
+.sala-personalizada .grupo-equipe .membros > li { min-height: 42px; box-sizing: border-box; display: flex; align-items: center; gap: var(--e2); border-bottom: 1px solid var(--borda); background: none; }
+.sala-personalizada .grupo-equipe .membros > li.vazio { justify-content: flex-end; }
+.sala-personalizada .grupo-equipe .membros > li.vazio .espaco { flex: 1; color: var(--suave); }
+.sala-personalizada .grupo-equipe .membros > li.sala-bot { display: grid; grid-template-columns: 20px auto minmax(0, 1.4fr) minmax(0, .9fr) minmax(0, 1.1fr); }
+.sala-bot select { width: 100%; min-width: 0; margin: 0; }
+.sala-tirar { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+@media (max-width: 900px) { .membros.sala-personalizada { grid-template-columns: 1fr; } }
+.sala-bot select.busca { padding: 4px 18px 4px 6px; font-size: 12px; text-overflow: ellipsis; }
+.sala-personalizada .membro-acoes { width: auto; margin: 0; flex-wrap: nowrap; }
+.sala-personalizada .membro-acoes .bt { padding: 2px 8px; font-size: 11px; }
+.sala-personalizada .grupo-equipe .membros > li.sala-bot { grid-template-columns: 14px auto minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, 1.4fr); gap: 6px; }
+.sala-bot select.busca { overflow: hidden; white-space: nowrap; padding-right: 4px; font-size: 11px; }
+
+/* sala personalizada: o mesmo vão em tudo, quadrados da mesma altura e todas as linhas iguais */
+.membros.sala-personalizada { gap: 12px; align-items: stretch; }
+.membros.sala-personalizada > li.grupo-equipe { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 12px; }
+.sala-personalizada .grupo-titulo { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; margin: 0; padding: 0; }
+.sala-personalizada .grupo-equipe .membros { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; }
+.sala-personalizada .grupo-equipe .membros > li { height: 46px; min-height: 46px; margin: 0; padding: 0 8px; flex-wrap: nowrap; }
+.sala-personalizada .grupo-equipe .membros > li > .espaco { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sala-personalizada .grupo-equipe .membros > li > .suave { white-space: nowrap; font-size: 12px; }
+/* na linha da pessoa os botões viram ícones (★ passa a liderança, × expulsa), para ela não ficar mais alta */
+.sala-personalizada .membro-acoes .bt { width: 30px; height: 30px; padding: 0; font-size: 0; }
+.sala-personalizada .membro-acoes .bt::after { content: '×'; font-size: 18px; }
+.sala-personalizada .membro-acoes .bt[data-lider="promover"]::after { content: '★'; font-size: 14px; }
+.membros.sala-personalizada > li.grupo-equipe, .membros.sala-personalizada > li.grupo-equipe > .membros { align-items: stretch; text-align: left; }
+.membros.sala-personalizada > li.grupo-equipe > .membros > li { width: auto; align-self: stretch; box-sizing: border-box; text-align: left; }
+.sala-personalizada .grupo-equipe .membros > li > .membro-acoes { flex: none; display: flex; gap: 6px; }
+
+/* pessoa na sala personalizada: ícone, nível, nome, elo e, no Rift, a rota; o bot sem rota ganha a coluna */
+.sala-nivel { flex: none; min-width: 26px; text-align: center; font-size: 12px; color: var(--suave); }
+.sala-elo { flex: none; white-space: nowrap; font-size: 12px; color: var(--texto); }
+.sala-pessoa #salaRota { flex: none; width: 92px; margin: 0; padding: 4px 6px; font-size: 11px; }
+.sala-personalizada .grupo-equipe .membros > li.sala-bot.sem-rota { grid-template-columns: 14px auto minmax(0, 1.2fr) minmax(0, 1.2fr); }
+@media (max-width: 1280px) { .sala-elo .suave { display: none; } }
+.sala-pessoa .espaco { font-size: 13px; }
+.sala-pessoa { gap: 6px; }
+.sala-larga .membros > li.vazio { justify-content: flex-start !important; color: var(--suave); }
+
+/* modo sem feitiços nem runas (Arena): o botão da Nexora fica na mesma linha das cores, sem tirar espaço dos campeões */
+.sel-baixo-meio:has(#rotFeiticos[hidden]):has(#rotRunas[hidden]) { flex-flow: row wrap; align-items: center; align-content: center; gap: 6px 14px; }
+.sel-baixo-meio:has(#rotFeiticos[hidden]):has(#rotRunas[hidden]) > #skins { flex: 1 0 100%; min-width: 0; }
+.sel-baixo-meio:has(#rotFeiticos[hidden]):has(#rotRunas[hidden]) #btBuild { margin: 0; }
+.sel-baixo-meio:has(#rotFeiticos[hidden]):has(#rotRunas[hidden]) > :is(#cromas, #boxFeiticos) { flex: 0 1 auto; width: auto; margin: 0; }
+
+/* espaçamento (27/12): skins do campeão respirando, sempre nos mesmos degraus */
+body.cliente #abaColecao { padding-top: var(--e4); }
+body.cliente #abaColecao > button[data-voltar] { justify-self: start; margin: 0; }
+body.cliente #abaColecao > button[data-voltar] + h3 { margin: var(--e4) 0 var(--e3); }
+body.cliente #abaColecao .col-arte { margin: 0; }
+body.cliente #abaColecao .col-arte + p { margin: var(--e3) 0 0; }
+body.cliente #abaColecao h4 { margin: var(--e5) 0 var(--e3); }
+body.cliente #abaColecao h4 + .col-grade { margin: 0; gap: var(--e3); }
+/* canto do perfil: três linhas curtas, centradas ao lado do ícone */
+body.cliente .perfil-abrir { padding: 0; line-height: 1.35; }
+body.cliente .perfil-abrir .suave { margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -1,0 +1,28 @@
+{
+  "formato": "nexo-skin",
+  "versao": 1,
+  "nome": "Tóxico",
+  "descricao": "Estilo player de música: preto com verde tóxico, cantos bem redondos e bolhas verdes subindo.",
+  "base": "escuro",
+  "cores": {
+    "fundo": "#0a0a0a",
+    "painel": "#121212",
+    "painel2": "#1e1e1e",
+    "borda": "#2a2a2a",
+    "texto": "#ffffff",
+    "suave": "#b3b3b3",
+    "destaque": "#1ed760",
+    "destaqueTexto": "#000000",
+    "perigo": "#f15e6c",
+    "aviso": "#ffa42b",
+    "azul": "#4cc9f0"
+  },
+  "cantos": 20,
+  "sombra": "brilho",
+  "letra": "arredondada",
+  "degrade": { "de": "#121212", "para": "#06140b", "angulo": 180 },
+  "efeitos": [
+    { "tipo": "bolhas", "cor": "#1ed760", "quantidade": 40, "velocidade": 35 },
+    { "tipo": "vagalumes", "cor": "#8cff50", "quantidade": 25 }
+  ]
+}

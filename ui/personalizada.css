@@ -1,0 +1,31 @@
+/* personalizada: criar e entrar (personalizada.js) */
+#pz { flex: 1 1 100%; width: 100%; text-align: left; }
+.pz-abas[hidden] { display: none; }
+.pz-abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.pz-abas button { font: inherit; color: inherit; text-transform: uppercase; font-weight: 700; background: none; border: 0; border-bottom: 3px solid transparent; padding: 6px 10px; cursor: pointer; }
+.pz-abas button.on { border-bottom-color: var(--destaque); }
+.pz-mapas { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; padding: 8px 0 20px; margin-bottom: 20px; border-bottom: 1px solid var(--cl-linha, var(--borda)); }
+#pz .pz-mapas button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; background: none; border: 0; cursor: pointer; color: var(--cl-ouro, var(--suave)); font-family: var(--cl-titulo, inherit); text-transform: uppercase; opacity: .7; }
+#pz .pz-mapas button:hover, #pz .pz-mapas button[aria-pressed="true"] { opacity: 1; }
+.pz-mapas svg { width: 76px; height: 76px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; }
+.pz-mapas button[aria-pressed="true"] svg { color: var(--cl-ciano, var(--destaque)); filter: drop-shadow(0 0 8px var(--cl-ciano, var(--destaque))); }
+.pz-mapas b { font-size: 18px; letter-spacing: .06em; color: var(--cl-claro, var(--texto)); }
+.pz-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 40px; }
+.pz-form > div { display: grid; align-content: start; gap: 12px; }
+.pz-form label:not(.chave) { display: grid; gap: 4px; font-weight: 700; text-transform: uppercase; }
+.pz-form .busca { width: 100%; margin: 0; }
+.pz-form fieldset { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; }
+.pz-form legend { font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+.pz-confirmar { grid-column: 1 / -1; justify-self: center; min-width: 220px; }
+.pz-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 10px; }
+.pz-filtros .busca { flex: 0 1 260px; margin: 0; }
+.pz-rolagem { overflow: auto; max-height: 46vh; border-top: 1px solid var(--borda); }
+.pz-tabela { width: 100%; border-collapse: collapse; }
+.pz-tabela th { position: sticky; top: 0; background: var(--painel); text-align: left; }
+.pz-tabela th button { font: inherit; color: inherit; font-weight: 700; text-transform: uppercase; background: none; border: 0; padding: 8px 6px; cursor: pointer; }
+.pz-tabela td { padding: 9px 6px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pz-tabela tbody tr[data-pz-sala] { cursor: pointer; }
+.pz-tabela tbody tr:hover, .pz-tabela tr[aria-selected="true"] { background: var(--painel2); }
+.pz-tabela tr[aria-selected="true"] td:first-child { box-shadow: inset 3px 0 var(--destaque); }
+.pz-rodape { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0; }
+.pz-rodape .busca { width: 220px; margin: 0; }

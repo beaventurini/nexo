@@ -1,0 +1,36 @@
+/* feitiços e runas com imagem e nome (runas.js) */
+.rn-oculto { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0; pointer-events: none; }
+.rn-botao { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px 10px 4px 5px; font: inherit; color: inherit; text-align: left; background: var(--painel2); border: 1px solid var(--borda); border-radius: var(--raio); cursor: pointer; }
+.rn-botao:hover { border-color: var(--destaque); }
+.rn-botao img, .rn-botao .rn-sem { width: 28px; height: 28px; }
+.rn-botao span { display: grid; }
+.rn-botao small { opacity: .7; }
+.rn-sem { display: grid; place-items: center; flex: none; border-radius: 50%; background: var(--painel2); }
+dialog.rn-janela { width: min(820px, 96vw); max-height: 92vh; overflow: auto; }
+.rn-cabeca { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.rn-abas { display: flex; gap: 6px; }
+.rn-abas button { font: inherit; color: inherit; background: none; border: 0; border-bottom: 3px solid transparent; padding: 6px 10px; cursor: pointer; }
+.rn-abas button.on { border-bottom-color: var(--destaque); font-weight: 700; }
+.rn-feiticos { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 10px; }
+.rn-op { display: grid; justify-items: center; align-content: start; gap: 3px; min-width: 0; padding: 4px 2px; font: inherit; color: inherit; text-align: center; background: none; border: 2px solid transparent; border-radius: var(--raio); cursor: pointer; }
+.rn-op img, .rn-op .rn-sem { width: 40px; height: 40px; }
+.rn-op.peq img, .rn-op.peq .rn-sem { width: 26px; height: 26px; }
+.rn-op small { font-size: 11px; line-height: 1.2; }
+.rn-linha .rn-op:not(.sel) img, .rn-caminhos .rn-op:not(.sel) img { filter: grayscale(.85); opacity: .65; }
+.rn-linha .rn-op:hover img, .rn-caminhos .rn-op:hover img { filter: none; opacity: 1; }
+.rn-op.sel, .rn-op:hover { border-color: var(--destaque); }
+.rn-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.rn-topo .busca { flex: 1 1 200px; width: auto; margin: 0; }
+.rn-colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+.rn-caminhos { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin-bottom: 8px; }
+.rn-linha { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 4px 0; border-bottom: 1px solid var(--borda); }
+.rn-fragmentos .rn-op img { width: 24px; height: 24px; }
+.rn-recs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.rn-rec { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 14px 8px; font: inherit; color: inherit; text-align: center; background: var(--painel2); border: 1px solid var(--borda); border-radius: var(--raio); cursor: pointer; }
+.rn-rec:hover { border-color: var(--destaque); }
+.rn-rec > img, .rn-rec > .rn-sem { width: 64px; height: 64px; }
+.rn-minis { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.rn-mini { display: grid; justify-items: center; align-content: start; gap: 2px; width: 62px; }
+.rn-mini img, .rn-mini .rn-sem { width: 30px; height: 30px; }
+.rn-mini small { font-size: 10px; line-height: 1.15; }
+.rn-minis.grande { gap: 12px; justify-content: flex-start; }

@@ -1,0 +1,87 @@
+/* barrinha de baixo: mensagens, missões, voz e opções */
+#clBarra { display: flex; align-items: center; gap: var(--e1); width: 100%; box-sizing: border-box; padding: var(--e2) var(--e4); }
+body.cliente #clBarra button[data-barra] { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 32px; flex: none; padding: 0; border: 1px solid var(--cl-ouro-escuro); background: color-mix(in srgb, var(--cl-claro) 5%, var(--cl-fundo)); color: var(--cl-ouro); cursor: pointer; }
+body.cliente #clBarra button[data-barra]:hover, body.cliente #clBarra button[data-barra].on { border-color: var(--cl-ouro); color: var(--cl-claro); }
+#clBarra [data-barra] svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+#clBarra [data-barra] b { position: absolute; top: -9px; right: -5px; min-width: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 3px; background: #f0b90b; color: #14100a; font: 700 11px/16px var(--cl-texto); text-align: center; }
+#clBarra [data-barra] b[hidden] { display: none; }
+body.cliente #clBarra .ligada { color: #2ecc71; border-color: #2ecc71; }
+body.cliente #clBarra .muda { color: var(--perigo); border-color: var(--perigo); }
+#clBarra > button:not([data-barra]) { margin-left: auto; padding: var(--e1) !important; }
+#clBarra .menu-config-caixa { margin: 0 !important; }
+/* só o ícone: com o nome escrito a engrenagem saía da barra */
+#clBarra > button:not([data-barra]) span { display: none; }
+#clFixos { order: 1; }
+body.cliente #clRodape > #painelVoice { order: 2; }
+#clBarra { order: 3; }
+body.cliente.emSelecao #clRodape > #painelVoice { order: 0; }
+body.cliente.emSelecao #clRodape > #painelVoice { border-top: 0; max-height: none; padding-inline: var(--e2); }
+/* na seleção o painel Partida já tem esta mesma chave */
+body.cliente.emSelecao #clFixos label:has(#optAceite) { display: none; }
+/* a voz abre logo acima da barrinha */
+body.cliente #clRodape > #painelVoice { width: 100%; box-sizing: border-box; max-height: 40vh; overflow: auto; padding: var(--e3) var(--e4); border-bottom: 1px solid var(--cl-linha); }
+body.cliente #clRodape > #painelVoice[hidden] { display: none; }
+body.cliente:not(.emGrupo):not(.emSelecao) #clRodape > #painelVoice:not([hidden]) { display: block; }
+/* o número de novas agora fica no botão de mensagens; no título ele só apertava a linha */
+body.cliente #painelAmigos h3 #btNaoLidas:not([hidden]) { display: none; }
+/* na seleção a barra lateral é estreita */
+body.cliente.emSelecao #clBarra, body.cliente.emPosJogo #clBarra { padding-inline: var(--e2); }
+body.cliente:is(.emSelecao, .emPosJogo) #clBarra button[data-barra] { width: 34px; }
+
+/* Objetivos */
+#dlgMissoes { width: min(1080px, 94vw); height: min(680px, 88vh); max-width: none; max-height: none; padding: 0; overflow: hidden; background: var(--cl-fundo); color: var(--cl-claro); }
+#dlgMissoes[open] { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
+#dlgMissoes::backdrop { background: rgba(0,0,0,.65); }
+.ms-vazio { grid-column: 1 / -1; place-self: center; }
+body.cliente .ms-x { position: absolute; top: var(--e3); right: var(--e3); z-index: 2; width: 30px; height: 30px; padding: 0; border: 0; background: var(--cl-fundo); color: var(--cl-claro); cursor: pointer; font-size: 15px; }
+#dlgMissoes aside { display: flex; flex-direction: column; gap: var(--e3); min-height: 0; padding: var(--e5) var(--e4); border-right: 1px solid var(--cl-ouro-escuro); background: color-mix(in srgb, var(--cl-ciano) 5%, var(--cl-fundo)); }
+#dlgMissoes aside h2 { margin: 0 0 var(--e2); font-size: 24px; }
+#dlgMissoes nav { display: flex; }
+#dlgMissoes nav button { flex: 1; padding: var(--e2); border: 0; border-bottom: 2px solid var(--cl-linha); background: none; color: var(--suave); cursor: pointer; font: 800 13px var(--cl-titulo); text-transform: uppercase; letter-spacing: .06em; }
+#dlgMissoes nav button.on { color: var(--cl-claro); border-bottom-color: var(--cl-ouro); background: linear-gradient(transparent, color-mix(in srgb, var(--cl-ouro) 22%, transparent)); }
+.ms-lado { flex: 1; min-height: 0; overflow: auto; margin-inline: calc(-1 * var(--e4)); }
+.ms-lado button { display: flex; align-items: center; gap: var(--e2); width: 100%; box-sizing: border-box; border: 0; background: none; cursor: pointer; text-align: left; font: 800 12px var(--cl-titulo); text-transform: uppercase; letter-spacing: .08em; }
+.ms-cat { padding: var(--e3) var(--e4); color: var(--suave); }
+.ms-cat.on { color: var(--cl-claro); }
+.ms-cat:hover, .ms-grupo:hover { color: var(--cl-claro) !important; background: color-mix(in srgb, var(--cl-ouro) 14%, transparent) !important; }
+.ms-cat img { width: 24px; height: 24px; flex: none; object-fit: contain; }
+.ms-grupo { justify-content: space-between; padding: var(--e2) var(--e4) var(--e2) var(--e5); color: var(--suave); }
+.ms-grupo small { color: var(--cl-ciano); }
+#dlgMissoes aside label { display: flex; align-items: center; gap: var(--e2); margin: 0; font-size: 13px; color: var(--suave); }
+.ms-corpo { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.ms-corpo header { position: relative; isolation: isolate; flex: none; display: flex; flex-direction: column; justify-content: center; gap: var(--e3); min-height: 116px; box-sizing: border-box; padding: var(--e4) 56px var(--e4) var(--e5); border-bottom: 1px solid var(--cl-ouro-escuro); background: linear-gradient(100deg, var(--cl-fundo), color-mix(in srgb, var(--cl-ciano) 26%, var(--cl-fundo))); overflow: hidden; }
+.ms-corpo header > img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .6; }
+.ms-corpo header h2 { margin: 0; font-size: 21px; text-shadow: 0 1px 6px #000; }
+.ms-nivel { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--e2); }
+.ms-nivel > b { min-width: 34px; padding: 2px 6px; border: 1px solid var(--cl-ouro-escuro); background: var(--cl-fundo); text-align: center; font-size: 12px; }
+.ms-nivel span { position: relative; display: block; height: 18px; }
+.ms-nivel progress { width: 100%; height: 100%; display: block; border: 0; border-radius: 0; appearance: none; background: var(--c-1e2328, #1e2328); }
+.ms-nivel progress::-webkit-progress-bar { background: var(--c-1e2328, #1e2328); border-radius: 0; }
+.ms-nivel progress::-webkit-progress-value { background: linear-gradient(90deg, var(--c-005a82, #005a82), var(--cl-ciano)); border-radius: 0; }
+.ms-nivel small { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; text-shadow: 0 1px 3px #000; }
+.ms-lista { flex: 1; min-height: 0; overflow: auto; padding: var(--e4); }
+.ms-lista section { margin-bottom: var(--e4); background: color-mix(in srgb, var(--cl-claro) 4%, var(--cl-fundo)); }
+.ms-lista h3 { display: flex; justify-content: space-between; margin: 0; padding: var(--e2) var(--e4); font-size: 14px; }
+.ms-lista h3 span { color: var(--cl-ciano); }
+.ms-lista ul { display: grid; gap: var(--e2); margin: 0; padding: 0 var(--e2) var(--e2); list-style: none; }
+.ms-lista li { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) 124px; overflow: hidden; background: color-mix(in srgb, var(--cl-claro) 8%, var(--cl-fundo)); }
+.ms-lista li.feita { opacity: .6; }
+.ms-arte { position: absolute; z-index: -1; top: 0; right: 124px; height: 100%; width: 45%; object-fit: cover; opacity: .45; mask-image: linear-gradient(90deg, transparent, #000 60%); }
+.ms-objs { display: flex; flex-direction: column; justify-content: center; padding: var(--e2) var(--e3); }
+.ms-obj { display: flex; align-items: center; gap: var(--e3); margin: 0; }
+.ms-obj p { margin: 0; line-height: 1.35; }
+.ms-obj p small { display: block; color: var(--cl-ouro); }
+.ms-ou { display: flex; align-items: center; gap: var(--e4); color: var(--suave); font: 800 11px var(--cl-titulo); text-transform: uppercase; }
+.ms-ou::before, .ms-ou::after { content: ''; flex: 1; border-top: 1px solid var(--cl-ouro-escuro); }
+.ms-roda { position: relative; width: 58px; height: 58px; flex: none; }
+.ms-roda svg { width: 100%; height: 100%; }
+.ms-roda circle { fill: var(--cl-fundo); stroke: var(--c-1e2328, #1e2328); stroke-width: 3; }
+.ms-roda .cheio { fill: none; stroke: var(--cl-ciano); }
+.ms-roda b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+.ms-premios { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e2); padding: var(--e2); border-left: 1px solid var(--cl-ouro-escuro); background: color-mix(in srgb, var(--cl-ciano) 12%, var(--cl-fundo)); text-align: center; }
+.ms-premios span { display: flex; flex-direction: column; align-items: center; }
+.ms-premios img { width: 34px; height: 34px; object-fit: contain; }
+.ms-premios small { font-size: 11px; line-height: 1.25; }
+@media (max-width: 900px) { #dlgMissoes[open] { grid-template-columns: 190px minmax(0, 1fr); } .ms-lista li { grid-template-columns: minmax(0, 1fr) 92px; } .ms-arte { right: 92px; } }
+/* seleção numa janela baixa: a barra rola junto, para nunca ficar em cima do Dar dodge */
+@media (max-height: 640px) { body.cliente.emSelecao #clRodape { position: static; } }

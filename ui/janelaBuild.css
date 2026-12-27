@@ -1,0 +1,170 @@
+/* Janela de build: mesmas cores e fontes da janela principal. */
+@font-face { font-family: Poppins; src: url("poppins-regular.ttf") format("truetype"); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: Poppins; src: url("poppins-semibold.ttf") format("truetype"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: 'Patua One'; src: url("patua-one.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+:root { --ouro: #c8aa6e; --ouro-escuro: #785a28; --claro: #f0e6d2; --ciano: #0ac8b9; --fundo: #010a13; --caixa: #0a1428; --linha: #1e2d3d; --suave: #a09b8c; --titulo: 'Patua One', 'Segoe UI', serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--claro); font: 13px/1.45 Poppins, 'Segoe UI', system-ui, sans-serif; }
+h2, h3, b, button, .nome { font-family: var(--titulo); font-weight: 400; }
+h2 { margin: 0; font-size: 20px; letter-spacing: .04em; }
+h3 { margin: 16px 0 8px; font-size: 13px; color: var(--ouro); text-transform: uppercase; letter-spacing: .1em; }
+small { font-family: Poppins, 'Segoe UI', sans-serif; font-size: 11px; color: var(--suave); }
+p { margin: 8px 0; }
+[hidden] { display: none !important; }
+button, input, select { color: inherit; font-size: 12px; }
+button { cursor: pointer; border: 1px solid var(--linha); background: var(--caixa); padding: 6px 10px; border-radius: 2px; }
+button:hover:not(:disabled) { border-color: var(--ouro); }
+button:disabled { opacity: .4; cursor: default; }
+button.ativo { border-color: var(--ciano); color: var(--c-cdfafa, #cdfafa); background: var(--c-0a323c, #0a323c); }
+input, select { background: var(--caixa); border: 1px solid var(--linha); padding: 6px 8px; border-radius: 2px; font-family: Poppins, 'Segoe UI', sans-serif; }
+#abas { position: sticky; top: 0; z-index: 2; display: flex; background: var(--fundo); border-bottom: 1px solid var(--ouro-escuro); }
+#abas button { flex: 1; border: 0; border-bottom: 3px solid transparent; background: none; padding: 12px 4px; color: var(--suave); text-transform: uppercase; letter-spacing: .06em; }
+#abas button.ativo { color: var(--claro); border-bottom-color: var(--ouro); }
+#aviso { margin: 8px 16px 0; padding: 8px 12px; border: 1px solid var(--ouro-escuro); background: var(--caixa); }
+#aviso.erro { border-color: #e84057; }
+main { padding: 16px; }
+.linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.linha + .linha { margin-top: 8px; }
+.cresce { flex: 1; }
+.foto { display: block; flex: none; width: 36px; height: 36px; object-fit: cover; border: 1px solid var(--ouro-escuro); border-radius: 4px; background: var(--caixa); }
+.foto.grande { width: 60px; height: 60px; }
+.foto.redonda { border-radius: 50%; }
+.foto.vazia { display: grid; place-items: center; font-size: 10px; color: var(--suave); text-align: center; overflow: hidden; }
+.bloco { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px; background: var(--caixa); border: 1px solid var(--linha); border-radius: 4px; }
+.bloco + .bloco { margin-top: 6px; }
+.bloco > .rotulo { width: 82px; flex: none; }
+.separa { width: 1px; align-self: stretch; background: var(--linha); }
+.opcao { display: grid; justify-items: center; gap: 2px; }
+.boa { color: var(--ciano); }
+.ruim { color: #e84057; }
+.tier { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 3px; font-family: var(--titulo); color: var(--c-010a13, #010a13); background: var(--suave); }
+.t1 { background: var(--c-e8a23a, #e8a23a); } .t2 { background: var(--c-2fc9c0, #2fc9c0); } .t3 { background: var(--c-7fb3d5, #7fb3d5); } .t5, .t6 { opacity: .7; }
+.ordem { display: grid; grid-template-columns: 22px repeat(18, minmax(0, 1fr)); gap: 2px; margin-top: 6px; }
+.ordem span { display: grid; place-items: center; height: 20px; font-size: 10px; background: var(--caixa); border-radius: 2px; }
+.ordem span.on { background: var(--c-0a6c7a, #0a6c7a); color: var(--c-cdfafa, #cdfafa); }
+kbd { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--ouro-escuro); border-radius: 3px; font: 13px var(--titulo); }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 6px; }
+.cartao { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px; text-align: left; }
+.cartao > span { display: grid; min-width: 0; }
+.cartao .nome { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cartao.fora { opacity: .35; }
+.cartao.meu { border-color: var(--ciano); }
+.faixa { display: flex; gap: 8px; margin-bottom: 8px; }
+.faixa > .tier { flex: none; width: 34px; height: auto; align-self: stretch; font-size: 18px; }
+.faixa > .grade { flex: 1; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 4px 6px; text-align: right; border-bottom: 1px solid var(--linha); }
+th { font: 11px var(--titulo); color: var(--suave); text-transform: uppercase; }
+th:nth-child(2), td:nth-child(2) { text-align: left; }
+td button { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; }
+.times { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.times .cartao { width: 100%; margin-bottom: 6px; }
+.jogadores { grid-template-columns: 1fr 1fr; }
+.jogador { padding: 8px; margin-bottom: 6px; background: var(--caixa); border: 1px solid var(--linha); border-radius: 4px; }
+.jogador.meu { border-color: var(--ciano); }
+.jogador .topo { display: flex; align-items: center; gap: 8px; }
+.jogador .quem { display: grid; min-width: 0; }
+.jogador .quem > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.jogador .dados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.jogador .dados > div { display: grid; align-content: start; }
+.jogador .dados small { overflow: hidden; font-size: 10px; line-height: 1.35; white-space: nowrap; text-overflow: ellipsis; }
+.jogador .marcas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.jogador .marcas span { padding: 1px 6px; border: 1px solid currentColor; border-radius: 3px; font-size: 10px; }
+@media (max-width: 520px) { .jogadores { grid-template-columns: 1fr; } }
+.grade.larga { grid-template-columns: 1fr; }
+.carta { background: var(--caixa); border: 1px solid var(--linha); border-radius: 4px; }
+.foto.mini { flex: none; width: 28px; height: 28px; }
+.augment { display: flex; gap: 10px; padding: 8px; background: var(--caixa); border: 1px solid var(--linha); border-radius: 4px; margin-bottom: 6px; }
+.opcoes label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; background: var(--caixa); border: 1px solid var(--linha); border-radius: 4px; margin-bottom: 6px; cursor: pointer; }
+.opcoes label > span { display: grid; flex: 1; }
+.opcoes input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--ciano); }
+
+/* a mesma paleta do Nexo */
+:root.coresMinhas, body.coresMinhas {
+  --c-1e2d3d: color-mix(in srgb, var(--cl-ciano) 42%, var(--cl-fundo));
+  --c-a09b8c: color-mix(in srgb, var(--cl-claro) 59%, var(--cl-fundo));
+  --c-0397ab: color-mix(in srgb, var(--cl-ciano) 81%, var(--cl-fundo));
+  --c-1e2328: color-mix(in srgb, var(--cl-claro) 14%, var(--cl-fundo));
+  --c-cdfafa: var(--cl-claro);
+  --c-005a82: color-mix(in srgb, var(--cl-ciano) 61%, var(--cl-fundo));
+  --c-0a6c7a: color-mix(in srgb, var(--cl-ciano) 62%, var(--cl-fundo));
+  --c-cdbe91: color-mix(in srgb, var(--cl-ouro) 100%, var(--cl-fundo));
+  --c-1f5a2c: color-mix(in srgb, var(--cl-ciano) 56%, var(--cl-fundo));
+  --c-12301c: color-mix(in srgb, var(--cl-ciano) 31%, var(--cl-fundo));
+  --c-cfd8cf: var(--cl-claro);
+  --c-46350f: color-mix(in srgb, var(--cl-ouro) 28%, var(--cl-fundo));
+  --c-1b2a4a: color-mix(in srgb, var(--cl-ciano) 47%, var(--cl-fundo));
+  --c-1e2a44: color-mix(in srgb, var(--cl-ciano) 46%, var(--cl-fundo));
+  --c-121a2c: color-mix(in srgb, var(--cl-ciano) 29%, var(--cl-fundo));
+  --c-33456b: color-mix(in srgb, var(--cl-ciano) 74%, var(--cl-fundo));
+  --c-5a8fd8: color-mix(in srgb, var(--cl-ciano) 100%, var(--cl-fundo));
+  --c-c8632e: color-mix(in srgb, var(--cl-ciano) 100%, var(--cl-fundo));
+  --c-3d2a6b: color-mix(in srgb, var(--cl-ciano) 70%, var(--cl-fundo));
+  --c-06304a: color-mix(in srgb, var(--cl-ciano) 37%, var(--cl-fundo));
+  --c-0a5a7a: color-mix(in srgb, var(--cl-ciano) 62%, var(--cl-fundo));
+  --c-06243a: color-mix(in srgb, var(--cl-ciano) 30%, var(--cl-fundo));
+  --c-062238: color-mix(in srgb, var(--cl-ciano) 29%, var(--cl-fundo));
+  --c-1e2a30: color-mix(in srgb, var(--cl-ciano) 36%, var(--cl-fundo));
+  --c-3c3c41: color-mix(in srgb, var(--cl-claro) 25%, var(--cl-fundo));
+  --c-06101d: color-mix(in srgb, var(--cl-ciano) 16%, var(--cl-fundo));
+  --c-e0c486: color-mix(in srgb, var(--cl-ouro) 100%, var(--cl-fundo));
+  --c-463714: color-mix(in srgb, var(--cl-ouro) 29%, var(--cl-fundo));
+  --c-11607e: color-mix(in srgb, var(--cl-ciano) 67%, var(--cl-fundo));
+  --c-08324a: color-mix(in srgb, var(--cl-ciano) 38%, var(--cl-fundo));
+  --c-041524: color-mix(in srgb, var(--cl-ciano) 19%, var(--cl-fundo));
+  --c-2b3440: color-mix(in srgb, var(--cl-claro) 21%, var(--cl-fundo));
+  --c-0a121e: color-mix(in srgb, var(--cl-ciano) 19%, var(--cl-fundo));
+  --c-040b14: color-mix(in srgb, var(--cl-ciano) 11%, var(--cl-fundo));
+  --c-fff0c2: var(--cl-claro);
+  --c-0a323c: color-mix(in srgb, var(--cl-ciano) 33%, var(--cl-fundo));
+  --c-010a13: color-mix(in srgb, var(--cl-ciano) 9%, var(--cl-fundo));
+  --c-e8a23a: color-mix(in srgb, var(--cl-ouro) 95%, var(--cl-fundo));
+  --c-2fc9c0: color-mix(in srgb, var(--cl-ciano) 100%, var(--cl-fundo));
+  --c-7fb3d5: color-mix(in srgb, var(--cl-ciano) 100%, var(--cl-fundo));
+  --ouro: color-mix(in srgb, var(--cl-ouro) 100%, var(--cl-fundo));
+  --ouro-escuro: color-mix(in srgb, var(--cl-ouro) 52%, var(--cl-fundo));
+  --claro: var(--cl-claro);
+  --ciano: color-mix(in srgb, var(--cl-ciano) 98%, var(--cl-fundo));
+  --fundo: color-mix(in srgb, var(--cl-ciano) 9%, var(--cl-fundo));
+  --caixa: color-mix(in srgb, var(--cl-ciano) 23%, var(--cl-fundo));
+  --linha: color-mix(in srgb, var(--cl-ciano) 42%, var(--cl-fundo));
+  --suave: color-mix(in srgb, var(--cl-claro) 59%, var(--cl-fundo));
+}
+#abas::before { content: ''; flex: none; width: 40px; background: url(icone-blite.png) center / 28px no-repeat; }
+
+/* identidade Nexo: fundos e bordas escuros puxam para o roxo; o verde-limão fica só no destaque */
+body.coresMinhas.marcaNexo {
+  --c-1e2d3d: color-mix(in srgb, #b100ed 29%, var(--cl-fundo));
+  --c-005a82: color-mix(in srgb, #b100ed 43%, var(--cl-fundo));
+  --c-0a6c7a: color-mix(in srgb, #b100ed 43%, var(--cl-fundo));
+  --c-1f5a2c: color-mix(in srgb, #b100ed 39%, var(--cl-fundo));
+  --c-12301c: color-mix(in srgb, #b100ed 22%, var(--cl-fundo));
+  --c-1b2a4a: color-mix(in srgb, #b100ed 33%, var(--cl-fundo));
+  --c-1e2a44: color-mix(in srgb, #b100ed 32%, var(--cl-fundo));
+  --c-121a2c: color-mix(in srgb, #b100ed 20%, var(--cl-fundo));
+  --c-06304a: color-mix(in srgb, #b100ed 26%, var(--cl-fundo));
+  --c-0a5a7a: color-mix(in srgb, #b100ed 43%, var(--cl-fundo));
+  --c-06243a: color-mix(in srgb, #b100ed 21%, var(--cl-fundo));
+  --c-062238: color-mix(in srgb, #b100ed 20%, var(--cl-fundo));
+  --c-1e2a30: color-mix(in srgb, #b100ed 25%, var(--cl-fundo));
+  --c-06101d: color-mix(in srgb, #b100ed 11%, var(--cl-fundo));
+  --c-08324a: color-mix(in srgb, #b100ed 27%, var(--cl-fundo));
+  --c-041524: color-mix(in srgb, #b100ed 13%, var(--cl-fundo));
+  --c-0a121e: color-mix(in srgb, #b100ed 13%, var(--cl-fundo));
+  --c-040b14: color-mix(in srgb, #b100ed 8%, var(--cl-fundo));
+  --c-0a323c: color-mix(in srgb, #b100ed 23%, var(--cl-fundo));
+  --c-010a13: color-mix(in srgb, #b100ed 6%, var(--cl-fundo));
+  --fundo: color-mix(in srgb, #b100ed 6%, var(--cl-fundo));
+  --caixa: color-mix(in srgb, #b100ed 16%, var(--cl-fundo));
+  --linha: color-mix(in srgb, #b100ed 29%, var(--cl-fundo));
+}
+
+/* abas novas */
+#abas { flex-wrap: wrap; }
+iframe.notas { width: 100%; height: 70vh; border: 0; background: #fff; }
+img.capa { width: 100%; border-radius: 6px; }
+
+/* gravações */
+.gravacao { margin-bottom: 8px; }
+.gravacao video { width: 100%; max-height: 60vh; background: #000; margin: 8px 0; }
+.gravacao > .linha > .cresce { text-align: left; }

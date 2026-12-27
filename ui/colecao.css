@@ -1,0 +1,89 @@
+/* Abas Perfil e Coleção (colecao.js) */
+.col-topo { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.col-topo .avatar { width: 72px; height: 72px; }
+/* o ícone grande é um botão: abre a troca de ícone */
+.col-icone { padding: 0; border: 0; background: none; border-radius: 50%; line-height: 0; cursor: pointer; }
+.col-icone:hover .avatar { filter: brightness(1.2); }
+.col-icone:focus-visible { outline: 2px solid currentColor; outline-offset: 10px; }
+.col-topo .nome { font-size: 20px; font-weight: 700; overflow-wrap: anywhere; }
+.col-cartoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.col-cartao { display: grid; gap: 2px; min-width: 140px; background: var(--painel2); border-radius: var(--raio); padding: 8px 12px; }
+.col-linhas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.col-linhas li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.col-linhas li > span { display: grid; min-width: 0; }
+.col-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 8px; }
+.col-item { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 8px 4px; text-align: center; font: inherit; color: inherit; background: var(--painel2); border: 2px solid transparent; border-radius: var(--raio); }
+button.col-item { cursor: pointer; }
+button.col-item:hover, button.col-item:focus-visible, .col-item.sel { border-color: var(--destaque); }
+.col-item .avatar { width: 64px; height: 64px; }
+.col-item.sem .avatar { filter: grayscale(1); opacity: .55; }
+.col-arte { display: block; width: 100%; max-height: 320px; object-fit: cover; border-radius: var(--raio); margin-top: 8px; }
+.col-lista { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.col-lista li { display: flex; align-items: center; gap: 10px; background: var(--painel2); border-radius: var(--raio); padding: 8px 10px; }
+.col-lista li > span { display: grid; min-width: 0; margin-right: auto; }
+
+/* abas da coleção (colecaoAbas.js) */
+.col-sub { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 14px; }
+.col-sub button { font: inherit; color: inherit; background: none; border: 0; border-bottom: 3px solid transparent; padding: 6px 10px; cursor: pointer; }
+.col-sub button.on { border-bottom-color: var(--destaque); font-weight: 700; }
+.col-total span b { margin-top: 10px; }
+.cx-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.cx-grade.skins { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
+.cx-grade.cromas, .cx-grade.sentinelas { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+.cx-carta { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 0; min-width: 0; font: inherit; color: inherit; text-align: center; background: none; border: 0; content-visibility: auto; contain-intrinsic-size: auto 130px; }
+button.cx-carta { cursor: pointer; }
+.cx-carta img, .cx-carta .cx-sem { width: 100%; aspect-ratio: 1; object-fit: contain; border: 1px solid var(--destaque); background: var(--painel2); }
+.cx-grade.skins .cx-carta img, .cx-grade.skins .cx-sem { aspect-ratio: 154 / 280; object-fit: cover; }
+.cx-carta.sel img, .cx-carta.sel .cx-sem, button.cx-carta:hover img { outline: 2px solid var(--texto); }
+.cx-carta.sem img, .cx-carta.sem .cx-sem { filter: grayscale(1); opacity: .45; }
+.cx-carta small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-sem { display: grid; place-items: center; }
+.cx-gemas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; margin: 10px 0 0; padding: 0; }
+.cx-gemas li { display: grid; justify-items: center; gap: 4px; font-size: 12px; }
+.cx-gema { display: block; width: 11px; height: 11px; transform: rotate(45deg); background: #2ad1d1; }
+.cx-gema.Rare { background: #3fae5a; } .cx-gema.Legendary { background: #e0393e; } .cx-gema.Mythic { background: #b04ae0; }
+.cx-gema.Ultimate { background: #f0872a; } .cx-gema.Exalted { background: #f2cf4a; } .cx-gema.Transcendent { background: #f4f4f4; }
+.cx-carta .cx-gema { position: absolute; top: -5px; left: calc(50% - 6px); }
+.cx-roda-caixa { display: grid; justify-items: center; gap: 8px; margin-bottom: 20px; }
+.cx-roda { position: relative; width: 300px; height: 300px; border-radius: 50%; border: 1px solid var(--destaque); }
+.cx-casa { display: grid; place-items: center; width: 62px; height: 62px; padding: 4px; color: inherit; background: var(--painel2); border: 2px solid transparent; border-radius: 50%; cursor: pointer; }
+.cx-casa img { width: 100%; height: 100%; object-fit: contain; }
+.cx-casa.sel, .cx-casa:hover { border-color: var(--destaque); }
+.cx-roda .cx-casa { position: absolute; left: 119px; top: 119px; }
+.cx-roda [data-pos="UPPER"] { top: 8px; } .cx-roda [data-pos="LOWER"] { top: 230px; }
+.cx-roda [data-pos="LEFT"] { left: 8px; } .cx-roda [data-pos="RIGHT"] { left: 230px; }
+.cx-roda [data-pos="UPPER_LEFT"] { left: 40px; top: 40px; } .cx-roda [data-pos="UPPER_RIGHT"] { left: 198px; top: 40px; }
+.cx-roda [data-pos="LOWER_LEFT"] { left: 40px; top: 198px; } .cx-roda [data-pos="LOWER_RIGHT"] { left: 198px; top: 198px; }
+.cx-reacoes { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.cx-reacoes > span { display: grid; justify-items: center; gap: 4px; }
+.cx-feiticos { display: grid; grid-template-columns: repeat(auto-fill, 90px); gap: 14px; }
+.cx-detalhe { border-top: 1px solid var(--destaque); margin-top: 18px; max-width: 520px; }
+.cx-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-bottom: 14px; }
+.cx-paginas { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.cx-pagina { display: grid; justify-items: center; gap: 12px; padding: 18px 10px; text-align: center; background: var(--painel2); border: 1px solid transparent; }
+.cx-pagina.sel { border-color: var(--destaque); }
+.cx-pagina img { width: 52px; height: 52px; } .cx-pagina .cx-estilo img { width: 24px; height: 24px; }
+.cx-botoes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.cx-editor { display: grid; gap: 10px; margin-bottom: 16px; }
+.cx-colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.cx-linha { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.cx-runa { width: 46px; height: 46px; padding: 3px; color: inherit; background: var(--painel2); border: 2px solid transparent; border-radius: 50%; cursor: pointer; opacity: .7; }
+.cx-runa img { width: 100%; height: 100%; object-fit: contain; }
+.cx-runa.sel, .cx-runa:hover { border-color: var(--destaque); opacity: 1; }
+.cx-conjuntos { list-style: none; margin: 0; padding: 0; }
+.cx-conjuntos li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 6px; border-bottom: 1px solid var(--painel2); }
+.cx-campeoes { display: flex; flex-wrap: wrap; gap: 4px; }
+@media (max-width: 800px) { .cx-conjuntos li { grid-template-columns: 1fr; } }
+/* ficha do campeão, "grátis" e busca de runas */
+.col-item { position: relative; }
+.col-gratis { position: absolute; top: 4px; right: 4px; z-index: 1; padding: 1px 6px; background: var(--destaque); color: var(--destaque-texto); font-size: 11px; font-style: normal; }
+.col-ficha, .so-cartao { position: fixed; z-index: 60; width: 240px; box-sizing: border-box; padding: 12px; background: var(--fundo, #010a13); border: 1px solid var(--cl-ouro-escuro, var(--borda)); box-shadow: 0 6px 24px rgba(0, 0, 0, .6); pointer-events: none; }
+.col-ficha { display: grid; gap: 4px; } .col-ficha[hidden], .so-cartao[hidden] { display: none; }
+.col-ficha p { margin: 6px 0 0; } .col-ficha small { color: var(--suave); }
+.col-ficha progress { width: 100%; height: 6px; accent-color: var(--cl-ouro, var(--destaque)); }
+.cx-arvores { display: flex; gap: 4px; }
+.cx-arvores button { min-width: 36px; height: 36px; padding: 4px 8px; border: 1px solid transparent; background: none; color: inherit; cursor: pointer; }
+.cx-arvores button.on, .cx-arvores button:hover { border-color: var(--destaque); }
+.cx-arvores img { width: 24px; height: 24px; }
+.cx-topo .espaco { flex: 1; }
+.cx-pagina[hidden] { display: none; }

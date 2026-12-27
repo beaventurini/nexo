@@ -1,0 +1,116 @@
+/* Layout da Nexora: trilho de navegação à esquerda, busca no topo e painéis, nas cores do Nexo. */
+body { padding-left: 176px; min-height: 100vh; }
+#abas { position: fixed; inset: 0 auto 0 0; width: 176px; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 2px; padding: 0 10px 10px; overflow-y: auto; border: 0; border-right: 1px solid var(--linha); background: var(--caixa); }
+#abas::before { display: none; }
+#abas .marca { display: flex; align-items: center; gap: 8px; padding: 14px 4px 10px; font: 20px var(--titulo); letter-spacing: .06em; }
+#abas .marca::before { content: ''; width: 30px; height: 30px; background: url(icone-blite.png) center / contain no-repeat; }
+#abas .grupo { margin: 10px 6px 2px; font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: var(--suave); }
+#abas button { flex: none; text-align: left; padding: 8px 10px; border: 0; border-radius: 14px 4px 14px 4px; text-transform: none; letter-spacing: .02em; font-size: 13px; }
+#abas button:hover { background: var(--linha); color: var(--claro); }
+#abas button.ativo { background: var(--ouro); color: #fff; }
+#topo { display: flex; justify-content: flex-end; padding: 10px 16px; border-bottom: 1px solid var(--linha); }
+#procurarJogador { width: min(320px, 100%); border-radius: 14px 4px 14px 4px; padding: 8px 14px; }
+main { max-width: 1120px; margin: 0 auto; }
+button, select, input { border-radius: 10px 3px 10px 3px; }
+.titulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.titulo h2 { font-size: 24px; }
+.painel { background: var(--caixa); border: 1px solid var(--linha); border-top: 2px solid var(--ouro); border-radius: 18px 4px 18px 4px; padding: 12px 14px; margin-bottom: 12px; min-width: 0; }
+.painel h3 { margin: 0 0 8px; }
+.painel button:not(.posto) { background: var(--fundo); }
+.painel button.ativo { background: var(--ouro); color: #fff; border-color: var(--ouro); }
+.elos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.elos .painel { display: grid; gap: 4px; }
+.elo { font-size: 22px; color: var(--ciano); }
+.colunas { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; align-items: start; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.barra { display: block; width: 100%; height: 6px; border-radius: 3px; overflow: hidden; }
+.barra rect { fill: var(--ciano); }
+.barra rect.fundo { fill: var(--linha); }
+.barra.roxo rect:not(.fundo) { fill: var(--ouro); }
+.barra.vermelha rect:not(.fundo) { fill: #e84057; }
+.posto { display: grid; grid-template-columns: auto auto minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; background: none; padding: 5px 2px; }
+.posto .nome { display: grid; }
+.painel .posto:hover { background: var(--linha); }
+.posto > .foto + .nome + .barra + small + small { min-width: 36px; text-align: right; }
+.medida { display: grid; grid-template-columns: 70px minmax(0, 1fr) 30px minmax(0, 1fr) 36px; align-items: center; gap: 6px; padding: 4px 0; }
+.medida.larga { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 78px; }
+.medida.cab { grid-template-columns: 70px minmax(0, 1fr) 30px minmax(0, 1fr) 36px; padding: 0; }
+.partida { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: center; gap: 10px; padding: 8px 10px; margin-top: 6px; background: var(--fundo); border-left: 3px solid #e84057; border-radius: 4px; }
+.partida.ganhou { border-left-color: var(--ciano); }
+.partida > span { display: grid; min-width: 0; }
+.partida > .itens { display: flex; gap: 2px; }
+.foto.item { width: 24px; height: 24px; }
+.selos { display: flex; flex-wrap: wrap; gap: 4px; }
+.partida > .selos { display: flex; grid-column: 2 / -1; }
+.selos i { font-style: normal; font-size: 10px; padding: 1px 8px; border: 1px solid var(--ouro); border-radius: 10px; }
+.selos i.boa { border-color: var(--ciano); }
+.selos i.ruim { border-color: #e84057; }
+table td:first-child, table th:first-child { text-align: left; }
+@media (max-width: 940px) { .colunas, .trio { grid-template-columns: minmax(0, 1fr); } .partida { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); } .partida > .itens { grid-column: 2 / -1; } }
+@media (max-width: 640px) { body { padding-left: 0; } #abas { position: static; width: auto; flex-direction: row; flex-wrap: wrap; } #abas .marca, #abas .grupo { display: none; } }
+
+/* nomes das cartas por inteiro */
+.carta .nome { white-space: normal; line-height: 1.2; }
+.faixa .grade { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+
+/* cartões dos jogadores */
+.fichas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.ficha { background: var(--caixa); border: 1px solid var(--linha); border-top: 3px solid var(--ciano); border-radius: 14px 4px 14px 4px; padding: 8px; min-width: 0; }
+.fichas.deles .ficha { border-top-color: #e84057; }
+.ficha.meu { border-color: var(--ouro); }
+.ficha header { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ficha header span { display: grid; min-width: 0; }
+.ficha header b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ficha .meio { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; text-align: center; }
+.ficha .meio > div { display: grid; align-content: start; min-width: 0; }
+.ficha .meio b { font-size: 12px; }
+.ficha small { font-size: 10px; }
+.aneis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; text-align: center; margin: 8px 0; }
+.anel { display: grid; justify-items: center; }
+.anel svg { width: 46px; height: 46px; }
+.anel circle { fill: none; stroke-width: 3; }
+.anel circle.fundo { stroke: var(--linha); }
+.anel.boa circle.valor { stroke: var(--ciano); }
+.anel.ruim circle.valor { stroke: #e84057; }
+.anel text { fill: var(--claro); font-size: 10px; text-anchor: middle; }
+.principal { display: grid; }
+.ficha .selos { justify-content: center; }
+@media (max-width: 940px) { .fichas { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } }
+.selos i { cursor: help; }
+
+/* espaçamento igual em todas as telas */
+main { padding: 16px 20px 24px; }
+#topo { justify-content: space-between; align-items: center; gap: 12px; padding: 10px 20px; }
+#voltar { padding: 8px 14px; }
+#voltar:disabled { opacity: .35; cursor: default; }
+.titulo { margin-bottom: 16px; }
+.painel { padding: 14px 16px; margin-bottom: 0; }
+.painel h3 { margin-bottom: 12px; }
+.painel p { margin: 6px 0; }
+.elos, .trio { gap: 16px; }
+.painel + .painel, .elos + .painel, .elos + .trio { margin-top: 16px; }
+.elos > .painel { margin-top: 0; }
+.trio > .painel { margin-top: 0; }
+.colunas { gap: 16px; margin-top: 16px; }
+.colunas > div { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.colunas > div > * { margin: 0; }
+.painel > .linha, .painel > div.botoes { margin-bottom: 10px; }
+.medida { gap: 8px; padding: 5px 0; }
+.partida { margin-top: 8px; }
+.faixa { margin-bottom: 10px; }
+.painel + .linha { margin-top: 16px; }
+.colunas .painel + .linha { margin-top: 0; margin-bottom: -8px; }
+
+/* desempenho, padrões, recordes e desafios */
+.pilha { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+.pilha > * { margin: 0; }
+.pilha > .painel + .painel, .pilha > .trio { margin-top: 0; }
+.grafico { display: block; width: 100%; height: 90px; }
+.grafico polyline { fill: none; stroke: var(--ciano); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.grafico line { stroke: var(--ouro); stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.painel button.medida.abre { width: 100%; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.painel button.medida.abre:hover { background: var(--linha); }
+.compara { display: grid; grid-template-columns: minmax(0, 1.4fr) 44px minmax(0, 1fr) 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; padding: 5px 0; }
+.recorde { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 0; }
+.recorde .nome { display: grid; }
+.trio > .painel { display: grid; align-content: start; gap: 4px; }

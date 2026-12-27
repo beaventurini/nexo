@@ -1,0 +1,10 @@
+/* Nexo - menu do botão direito */
+.menu-direito { position: fixed; inset: auto; margin: 0; padding: 4px; width: max-content; min-width: 150px;
+  background: var(--painel-fundo, var(--painel)); color: var(--texto);
+  border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra); outline: none; }
+.menu-direito:popover-open { display: flex; flex-direction: column; }
+.menu-direito button { padding: 7px 12px; border: 0; border-radius: calc(var(--raio) * .6); background: none;
+  color: inherit; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.menu-direito button:enabled:hover, .menu-direito button:focus { background: var(--destaque); color: var(--destaque-texto); outline: none; }
+.menu-direito button:disabled { opacity: 1; color: var(--suave); cursor: default; }
+.menu-direito small { display: block; font-size: 11px; }

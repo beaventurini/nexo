@@ -1,0 +1,14 @@
+{
+  "formato": "nexo-skin",
+  "versao": 1,
+  "nome": "Floresta",
+  "descricao": "Painéis de vidro sobre um verde bem escuro. Só troca algumas cores.",
+  "base": "vidro",
+  "cores": {
+    "fundo": "#0f2418",
+    "texto": "#eefbf1",
+    "suave": "#a6c9b0",
+    "destaque": "#6fdc8c",
+    "destaqueTexto": "#06200f"
+  }
+}

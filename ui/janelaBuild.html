@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexora</title>
+  <link rel="icon" href="icone-blite.png">
+  <link rel="stylesheet" href="janelaBuild.css">
+  <link rel="stylesheet" href="tema.css">
+</head>
+<body>
+  <nav id="abas">
+    <span class="marca">Nexora</span>
+    <button data-aba="perfil">Perfil</button>
+    <button data-aba="meta">Meta</button>
+    <span class="grupo">Na partida</span>
+    <button data-aba="build">Build</button>
+    <button data-aba="partida">Partida</button>
+    <button data-aba="aram">ARAM</button>
+    <button data-aba="arena">Arena</button>
+    <button data-aba="cartas">Cartinhas</button>
+    <button data-aba="gravacoes">Gravações</button>
+    <span class="grupo">Campeões</span>
+    <button data-aba="tier">Tier list</button>
+    <button data-aba="tabela">Tabelas</button>
+    <button data-aba="classic">Classic</button>
+    <span class="grupo">Mais</span>
+    <button data-aba="noticias">Notícias</button>
+    <button data-aba="opcoes">Opções</button>
+  </nav>
+  <header id="topo"><button id="voltar" disabled>‹ Voltar</button><input id="procurarJogador" placeholder="Procurar jogador: Nome#TAG" autocomplete="off"></header>
+  <p id="aviso" role="status" hidden></p>
+  <main id="tela"></main>
+  <datalist id="listaCampeoes"></datalist>
+  <script src="migrar.js"></script>
+<script src="mockBuild.js"></script>
+  <script src="janelaBuild.js"></script>
+  <script src="nexoraAbas.js"></script>
+  <script src="gravacoes.js"></script>
+</body>
+</html>

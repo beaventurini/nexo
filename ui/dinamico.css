@@ -1,0 +1,17 @@
+/* Jogo Dinâmico: os dois campeões da sala (dinamico.js) */
+#dinamico { margin: 12px 0; }
+.din-vagas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 260px)); justify-content: center; gap: 12px; }
+.din-vaga { display: grid; gap: 8px; padding: 12px; background: var(--painel2); border: 1px solid var(--borda); border-radius: var(--raio); }
+.din-vaga.vazia { border-style: dashed; }
+.din-vaga select { width: 100%; min-width: 0; margin: 0; }
+.din-par { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.din-campeao { display: grid; justify-items: center; gap: 6px; padding: 4px; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.din-campeao:disabled { cursor: default; }
+.din-campeao .avatar { width: 72px; height: 72px; }
+#dlgDinamico { width: min(620px, 92vw); }
+.din-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; height: min(380px, 55vh); overflow-y: auto; align-content: start; margin: 12px 0; }
+.din-grade button { display: grid; justify-items: center; gap: 4px; padding: 6px 2px; min-width: 0; font: inherit; color: inherit; background: none; border: 1px solid transparent; cursor: pointer; }
+.din-grade button:hover, .din-grade button:focus-visible { border-color: var(--destaque); }
+.din-grade .avatar { width: 52px; height: 52px; }
+.din-grade small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dinamico > p { text-align: center; }

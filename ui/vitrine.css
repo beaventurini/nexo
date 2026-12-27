@@ -1,0 +1,49 @@
+/* a Loja como no client */
+.vi-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--e3); flex-wrap: wrap; }
+.vi-topo .es-abas { flex: 1; flex-wrap: wrap; }
+.vi-corpo { display: grid; grid-template-columns: 190px 1fr; gap: var(--e5); align-items: start; }
+.vi-corpo.largo { grid-template-columns: 1fr; }
+.vi-corpo aside { display: flex; flex-direction: column; gap: var(--e2); }
+body.cliente .vi-corpo aside button { border: 0; background: none; text-align: left; padding: var(--e1) 0; cursor: pointer; color: var(--suave); font: 800 13px var(--cl-titulo); text-transform: uppercase; letter-spacing: .08em; }
+body.cliente .vi-corpo aside button::before { content: '◇ '; color: var(--cl-ouro); }
+body.cliente .vi-corpo aside button.on { color: var(--cl-claro); }
+body.cliente .vi-corpo aside button.on::before { content: '◈ '; }
+.vi-corpo aside input[type="search"], .vi-corpo aside select { width: 100%; }
+.vi-corpo aside label { display: flex; align-items: center; gap: var(--e2); font-size: 13px; }
+.vi-lista { min-width: 0; max-height: calc(100vh - 256px); overflow: auto; }
+.vi-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--e3); padding: var(--e2) 0; }
+.vi-grade figure { position: relative; margin: 0; aspect-ratio: 1; border: 1px solid var(--cl-ouro-escuro); overflow: hidden; background: color-mix(in srgb, var(--cl-claro) 4%, var(--cl-fundo)); content-visibility: auto; contain-intrinsic-size: 200px; }
+.vi-grade.destaques figure:first-child { grid-column: span 2; grid-row: span 2; }
+.vi-grade img, .vi-grade i { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.vi-grade .t-EMOTE img, .vi-grade .t-WARD_SKIN img, .vi-grade .t-HEXTECH_CRAFTING img { object-fit: contain; padding: var(--e3) var(--e3) 40px; }
+.vi-grade figure.tem img { filter: brightness(.55); }
+.vi-grade figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--e5) var(--e2) var(--e2); text-align: center; font-size: 13px; line-height: 1.25; color: #f0e6d2; background: linear-gradient(transparent, rgba(0,0,0,.85) 55%); }
+.vi-grade figcaption b { display: flex; justify-content: center; gap: var(--e2); margin-top: 2px; font-weight: 700; color: #c8aa6e; }
+.vi-grade .rp::before { content: '◈ '; }
+.vi-grade .ea::before { content: '◆ '; color: #0ac8b9; }
+.vi-grade s { color: #9a9a9a; font-weight: 400; }
+.vi-desc, .vi-prazo { position: absolute; top: var(--e2); padding: 1px 7px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #fff; }
+.vi-desc { left: var(--e2); background: #c8283c; }
+.vi-prazo { right: var(--e2); background: rgba(0,0,0,.75); }
+.vi-lista > .bt { display: block; margin: var(--e3) auto; }
+.vi-lista > .bt[hidden] { display: none; }
+@media (max-width: 900px) { .vi-corpo { grid-template-columns: 1fr; } }
+.vi-comprar { position: absolute; inset: 0 0 auto 0; top: 32px; display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: 0; }
+.vi-grade figure:hover .vi-comprar, .vi-grade figure:focus-within .vi-comprar { opacity: 1; }
+body.cliente .vi-comprar button { background: var(--cl-fundo); border: 1px solid var(--cl-ouro); }
+#dlgComprar [data-erro] { color: #ff8b8b; }
+@media (hover: none) { .vi-comprar { opacity: 1; } }
+/* sem imagem: o losango fica no meio do quadrado */
+.vi-grade i { display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding-bottom: 40px; font-style: normal; font-size: 34px; color: var(--cl-ouro-escuro); }
+/* banner de Destaques */
+.vi-banner { position: relative; isolation: isolate; display: flex; align-items: flex-end; height: clamp(180px, 34vh, 320px); margin-bottom: var(--e3); overflow: hidden; border: 1px solid var(--cl-ouro-escuro); background: var(--cl-fundo); }
+.vi-banner[hidden] { display: none; }
+.vi-banner > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.vi-banner::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(75deg, rgba(0,0,0,.82), transparent 60%); }
+.vi-banner > div { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e2); padding: var(--e5); color: #f0e6d2; }
+.vi-banner h2 { margin: 0; font-size: 26px; color: #f0e6d2; text-shadow: 0 2px 8px #000; }
+.vi-banner small { color: #c8aa6e; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.vi-banner .vi-comprar { position: static; flex-direction: row; opacity: 1; }
+.vi-banner nav { position: absolute; right: var(--e4); bottom: var(--e4); display: flex; gap: var(--e2); }
+body.cliente .vi-banner nav button { width: 12px; height: 12px; padding: 0; border: 1px solid #c8aa6e; border-radius: 50%; background: rgba(0,0,0,.6); cursor: pointer; }
+body.cliente .vi-banner nav button.on { background: #c8aa6e; }

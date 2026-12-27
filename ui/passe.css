@@ -1,0 +1,20 @@
+/* Nexo - passe de batalha */
+.atalhos-telas { display: flex; gap: 8px; margin: -6px 0 16px; flex-wrap: wrap; }
+.passe-nome { margin: 0; text-transform: none; letter-spacing: 0; font-size: 16px; color: var(--texto); }
+#passeBarra { height: 8px; border-radius: 4px; }
+.passe-escolha { color: var(--aviso); font-weight: 600; }
+.passe-lista { list-style: none; margin: 10px 0 0; padding: 2px; max-height: 46vh; overflow: auto; scrollbar-width: thin;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+.passe-item { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; padding: 8px 6px;
+  background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio); }
+.passe-item .avatar { width: 64px; height: 64px; border-radius: 8px; }
+.passe-item .avatar img { object-fit: contain; }
+.passe-item b { font-size: 12px; line-height: 1.25; overflow-wrap: anywhere; }
+.passe-tipo { color: var(--suave); }
+.passe-estado { margin-top: auto; font-weight: 600; min-height: 17px; }
+.passe-item.resgatada .passe-estado { color: color-mix(in srgb, var(--destaque) 70%, var(--texto)); }
+.passe-item.pronta { border-color: var(--destaque); box-shadow: inset 0 0 0 1px var(--destaque); }
+.passe-item.escolha { border-color: var(--aviso); }
+.passe-item.pronta .passe-estado { color: color-mix(in srgb, var(--destaque) 70%, var(--texto)); }
+.passe-item.escolha .passe-estado { color: var(--aviso); }
+.passe-item.bloqueada .avatar, .passe-item.naoEscolhida .avatar { opacity: .45; }

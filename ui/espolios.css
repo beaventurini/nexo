@@ -1,0 +1,65 @@
+/* Espólios como no client */
+.es { width: 100%; text-align: left; }
+.es-abas { display: flex; gap: var(--e5); border-bottom: 1px solid var(--cl-linha); margin-bottom: var(--e3); }
+body.cliente .es-abas button { border: 0; border-bottom: 2px solid transparent; background: none; padding: var(--e3) 0; cursor: pointer; color: var(--suave); font: 800 13px var(--cl-titulo); text-transform: uppercase; letter-spacing: .08em; }
+body.cliente .es-abas button.on { color: var(--cl-claro); border-bottom-color: var(--cl-ouro); }
+.es h3 { margin: 0; padding: var(--e3) 0 var(--e2); border-bottom: 1px solid var(--cl-linha); font: 800 13px var(--cl-titulo); text-transform: uppercase; letter-spacing: .08em; color: var(--suave); }
+.es h3 small { font: 400 12px inherit; text-transform: none; letter-spacing: 0; margin-left: var(--e3); }
+.es-vazio { padding: var(--e5) 0; }
+
+.es-criacao { display: grid; grid-template-columns: 44px minmax(260px, 420px) 1fr; gap: var(--e4); align-items: start; }
+.es-cats { display: flex; flex-direction: column; gap: var(--e2); }
+body.cliente .es-cats button { width: 40px; height: 40px; padding: 0; border: 0; border-left: 2px solid transparent; background: none; cursor: pointer; color: var(--suave); font-size: 20px; }
+body.cliente .es-cats button.on { color: var(--cl-ouro); border-left-color: var(--cl-ouro); }
+.es-filtros { display: flex; gap: var(--e2); }
+.es-filtros input { flex: 1; min-width: 0; }
+.es-coluna .es-lista { max-height: calc(100vh - 352px); overflow: auto; }
+.es-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: var(--e2); padding: var(--e2) 0; }
+.es-grade figure { position: relative; margin: 0; text-align: center; font-size: 11px; }
+.es-grade img, .es-grade i { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--cl-ouro-escuro); }
+.es-grade b { position: absolute; top: 2px; right: 2px; padding: 0 5px; background: var(--cl-fundo); font-size: 11px; }
+.es-materiais { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--e2); padding: var(--e3) 0; }
+.es-materiais:empty { padding: 0; }
+.es-materiais p { display: flex; align-items: center; justify-content: space-between; gap: var(--e3); margin: 0; padding: var(--e2) var(--e3); border: 1px solid var(--cl-linha); font-size: 12px; }
+.es-moedas { display: flex; justify-content: space-around; border-top: 1px solid var(--cl-linha); padding-top: var(--e3); }
+.es-moedas span { display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 700; }
+.es-moedas small { color: var(--suave); font-weight: 400; font-size: 11px; }
+.es-moedas i { width: 12px; height: 12px; transform: rotate(45deg); background: var(--cl-ouro); }
+.es-moedas .laranja { background: #e8852e; }
+.es-moedas .azul { background: #2f9ee8; }
+.es-moedas .chaves { background: var(--suave); }
+.es-moedas .mitica { background: #b46cf0; }
+.es-nota { text-align: center; align-self: center; }
+
+.es-santuario { display: grid; grid-template-columns: 96px 1fr; gap: var(--e4); }
+.es-santuario nav { display: flex; flex-direction: column; gap: var(--e2); }
+body.cliente .es-santuario nav button { padding: 0; border: 2px solid var(--cl-ouro-escuro); background: none; cursor: pointer; opacity: .6; }
+body.cliente .es-santuario nav button.on { opacity: 1; border-color: var(--cl-ouro); }
+.es-santuario nav img { display: block; width: 100%; height: 56px; object-fit: cover; }
+.es-banner { position: relative; height: clamp(300px, calc(100vh - 292px), 640px); border: 1px solid var(--cl-ouro-escuro); overflow: hidden; }
+.es-banner > :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.es-banner > div { position: absolute; top: var(--e5); left: var(--e5); max-width: 45%; text-shadow: 0 2px 8px #000; color: #f0e6d2; }
+.es-banner h2 { margin: var(--e2) 0 0; font: 800 26px var(--cl-titulo); text-transform: uppercase; }
+.es-banner footer { position: absolute; bottom: var(--e4); left: 0; right: 0; display: flex; justify-content: center; }
+
+.es-mitica { display: grid; grid-template-columns: 180px 1fr; gap: var(--e4); align-items: start; }
+.es-mitica aside { display: flex; flex-direction: column; gap: var(--e2); }
+.es-mitica aside input { width: 100%; }
+body.cliente .es-mitica aside > button:not(.bt) { border: 0; background: none; text-align: left; padding: var(--e2) var(--e3); cursor: pointer; color: var(--cl-claro); font: 800 13px var(--cl-titulo); text-transform: uppercase; letter-spacing: .08em; }
+body.cliente .es-mitica aside > button:not(.bt):hover { background: color-mix(in srgb, var(--cl-claro) 8%, transparent); }
+.es-mitica .es-lista { max-height: calc(100vh - 272px); overflow: auto; }
+.es-ofertas { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--e3); padding: var(--e3) 0; }
+.es-ofertas figure { position: relative; margin: 0; height: 190px; border: 1px solid var(--cl-linha); overflow: hidden; background: color-mix(in srgb, var(--cl-claro) 4%, var(--cl-fundo)); }
+.es-ofertas.altas figure { height: 330px; }
+.es-ofertas img, .es-ofertas i { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.es-ofertas figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--e5) var(--e2) var(--e2); text-align: center; font-size: 12px; background: linear-gradient(transparent, var(--cl-fundo) 55%); }
+.es-ofertas figcaption b { display: block; color: var(--cl-ouro); }
+.es-ofertas figcaption b.tem { color: var(--suave); font-weight: 400; }
+@media (max-width: 900px) { .es-criacao { grid-template-columns: 44px 1fr; } .es-nota { grid-column: 1 / -1; } .es-mitica { grid-template-columns: 1fr; } }
+.es-nota { text-align: center; }
+.es-nota .bt { margin-top: var(--e3); }
+/* chances de espólio: ao lado do título, sem cobrir os botões */
+.es-banner > .es-chances { left: auto; right: var(--e4); top: var(--e4); display: grid; gap: var(--e1); width: min(380px, 50%); max-width: none; max-height: calc(100% - 88px); box-sizing: border-box; overflow: auto; padding: var(--e3) var(--e4); border: 1px solid var(--cl-ouro-escuro); background: color-mix(in srgb, var(--cl-fundo) 90%, transparent); text-shadow: none; }
+.es-chances p { display: grid; grid-template-columns: 64px 56px minmax(0, 1fr); gap: var(--e1); margin: 0; }
+.es-chances small { color: var(--suave); }
+.es-banner footer { gap: var(--e3); flex-wrap: wrap; }

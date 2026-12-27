@@ -85,4 +85,4 @@ Nexo isn't endorsed by Riot Games and doesn't reflect the views or opinions of R
 
 ## Créditos
 
-Nasceu a partir do [lol-lite](https://github.com/SalgadoMofado/lol-lite), de SalgadoMofado e colaboradores. Fontes Inter, Poppins e Patua One (licença OFL), biblioteca `ws` (MIT) e Node.js.
+Fontes Inter, Poppins e Patua One (licença OFL), biblioteca `ws` (MIT) e Node.js.
